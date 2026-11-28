@@ -113,3 +113,33 @@ Details and numbers for 11/9: `research/REVIEW-20261109.md`. Scripts and the che
 - **Added to the backlog (registered only):**
   - L22: entry timing inside the last ten minutes. N49 was bought at 15:52 and NVDL closed 2.9% lower; N48 was the reverse by 0.03%. Before any test: collect, for every live night, the 15:52 fill against the official close (already in `trades.csv` and the day bars). The fill-cost shadow needs n ≥ 60 before it is judged.
 
+## Cycle 2026-11-28 (single-threaded measurement; one ops hypothesis; no orders)
+
+### Measured first: usage by week (this session's own totals, from the transcript)
+
+| week (Fri 05:00 ET start) | requests | cache reads | price-weighted | lockout |
+|---|---|---|---|---|
+| 11/13 | 396 | 50.0M | 75.4M | yes, Mon 11/16 13:36 ET (these totals are the levels §15 uses) |
+| 11/20 | 252 | 67.0M | 125.3M | **no** |
+| 11/27 (to Sat 14:25 ET) | 87 | 19.4M | 48.7M | no |
+
+- The week of 11/20 passed both lockout levels (134% by reads, 166% by price) and was never locked out. The session's own count does not predict the lockout.
+- The lockout message names a weekly limit for the model ("You've hit your Fable limit, resets 10am (UTC)"). Nothing says the limit is counted for this session alone; other use of the same model on the account would draw on it and is invisible from here.
+- Under the 11/20 text of §15 the guard would put Monday 11/30 in cash already (48.7M weighted on Saturday, about 63M expected by Monday 15:36, against a 75.4M level that last week disproved), and then every night to Thursday.
+
+### Hypothesis L19: protect the hold instead of predicting the lockout (pre-registered 2026-11-28 14:50 ET, before the broker pre-check and before the review)
+
+Replace the own-estimate gate of §15 by two parts:
+1. **Entry gate = the platform's own status.** `get_session` → `rate_limit_info.status` must be "allowed". Anything else means cash that night, unless the weekly reset falls before the next exit's wake.
+2. **A dead-man exit order.** After the close on every entry day, ONE market sell for the whole position (regular hours, good for the day), which the broker queues for the next open. When the 09:26 wake arrives it cancels that order, confirms the cancel, and sells at 09:31:05 exactly as §5 says. If the session is locked out, or the broker link is down, the broker sells at the open without the session.
+
+Why: two of 50 nights had a missed exit (11/12 lockout, 11/13 broker outage). A guard that predicts cannot work if the limit is shared and unpublished; an order that rests at the broker does not need the session.
+
+Pass criteria (all must hold):
+1. A completed week exists in which the session's own usage passed both 11/16 lockout levels without a lockout. (Already known from the table above: met. Stated here so the record is honest about what was seen before the criteria were written.)
+2. Long history: selling at the opening print is not worse than selling at 09:31:05 on average (EXEC-TIMING 2026-10-21), so a dead-man fill is neutral in expectation.
+3. Broker pre-check on a closed market: `review_equity_order` for the market sell (whole position, and the whole share alone) returns no order check that blocks it and no approval requirement. A review is not an order.
+4. An independent read-only review of the rule text and the new tool finds no high-severity defect, or every high finding is fixed and re-checked.
+5. Rollback written first: return to the 11/20 text of §15 if the broker refuses or fails to queue the order on two entry days running, if a cancel fails twice while the session is up, or on any breach of INV-9 (two live orders on one symbol). First live use goes through `review_equity_order`; if the full fractional quantity is refused, the order covers the whole shares only.
+
+Variants tried: 1 (a market order at the open for the whole position). This is an ops safeguard, not a strategy change: the 09:31:05 exit of §5 remains the exit whenever the session is up, and L4/L7 (exit timing) are untouched. It can take effect at the next entry (night 52, Mon 11/30) at the earliest; night 51 is held under the old text.

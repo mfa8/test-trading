@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-27T18:03:38Z",
-    "loop_note": "CORRECTION to the 09:31 exit line of 11/27: the 09:29 shadow was NOT 'the third large fade in the last four observed mornings'. The last six measured mornings a",
+    "last_heartbeat_utc": "2026-11-28T19:28:16Z",
+    "loop_note": "LAB 11/28 14:50 ET: usage measured by week (11/13: 396 req, 50.0M read, 75.4M weighted, lockout; 11/20: 252 req, 67.0M, 125.3M, no lockout; 11/27 so far 87 req,",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
