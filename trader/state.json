@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-28T19:33:03Z",
-    "loop_note": "LAB 11/28 15:45 ET, work in progress: week-12 measurements written (LAB.md live row, L3 n3, L7 n18 +67bp t 1.92; s3(f) for 11/30 +0.364% t 0.55, carried by one ",
+    "last_heartbeat_utc": "2026-11-28T20:02:52Z",
+    "loop_note": "LAB 11/28 16:35 ET, work in progress: first review of L19 (3 read-only reviewers, workflow wf_76da7064-0b5): no high-severity defect; 20 medium and low findings",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
