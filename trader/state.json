@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-28T19:28:16Z",
-    "loop_note": "LAB 11/28 14:50 ET: usage measured by week (11/13: 396 req, 50.0M read, 75.4M weighted, lockout; 11/20: 252 req, 67.0M, 125.3M, no lockout; 11/27 so far 87 req,",
+    "last_heartbeat_utc": "2026-11-28T19:33:03Z",
+    "loop_note": "LAB 11/28 15:45 ET, work in progress: week-12 measurements written (LAB.md live row, L3 n3, L7 n18 +67bp t 1.92; s3(f) for 11/30 +0.364% t 0.55, carried by one ",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -571,7 +571,7 @@
           "night": 50,
           "date": "2026-11-25",
           "vs_prior_close": "DOWN",
-          "vs_open": "not fetched (saves requests); fill at the lab",
+          "vs_open": "UP (NVDA open 144.06 -> about 148.75 at 15:50)",
           "NVDA_1550_chg_vs_pc_pct": -4.27,
           "realized": {
             "taken_pnl": 0.0,
@@ -803,6 +803,18 @@
         "t": 0.06,
         "result": "POSITIVE -> overnight leg stays on (thinnest margin yet)",
         "method": "overnight_thru_20261113.csv extended with 5 nights (11/13->16 -4.823, 11/16->17 +1.009, 11/17->18 earnings +4.593 excluded, 11/18->19 +2.658, 11/19->20 -3.579) from RH day bars (adjustment none, fetched 11/21) -> overnight_thru_20261120.csv; research/lab/20261121/s_cycle.py reproduces the 11/14 value (+0.058)"
+      },
+      {
+        "date": "2026-11-30",
+        "computed": "2026-11-28 (window already complete)",
+        "window_first_night": "2026-06-04",
+        "window_last_night": "2026-11-25",
+        "value_pct_clean": 0.364,
+        "sd_pct": 7.31,
+        "t": 0.55,
+        "result": "POSITIVE -> overnight leg stays on",
+        "caveat": "one night carries it: without 11/20->11/23 (+64.67%) the window mean is -0.176%; the plain mean is the rule as written (lab backlog L20)",
+        "method": "overnight_thru_20261120.csv extended with 4 nights (11/20->23 +64.666, 11/23->24 -7.365, 11/24->25 -14.596, 11/25->27 +3.169) from RH day bars (adjustment none, read 11/27; 11/27 opens from the first one-minute bar) -> overnight_thru_20261127.csv; research/lab/20261128/s_cycle.py reproduces the 11/21 value (+0.022)"
       }
     ],
     "rank_20261019": {
@@ -1972,7 +1984,22 @@
       "since": "2026-10-22",
       "rule": "RULES_v3 \u00a75 (2026-10-21)",
       "procedure": "exit mornings: hb.py to 09:25et -> get_equity_quotes NVDL,NVDX (bid+ask+venue times) ; hb.py to 09:29et -> quotes again ; bridge 09:30:50et -> 09:31:05et quotes -> exit as usual; record state.today.exit_shadow {q0925,q0929,q093105,fill_t,fill_px} + one journal line. No orders from the shadow log.",
-      "review": "\u00a73(g) 40-night: switch to 09:29 pre-mkt exit only if mean(09:29 bid - 09:31 fill) >= +10bp with t >= 2"
+      "review": "\u00a73(g) 40-night: switch to 09:29 pre-mkt exit only if mean(09:29 bid - 09:31 fill) >= +10bp with t >= 2",
+      "running": {
+        "asof": "2026-11-28 lab",
+        "n": 18,
+        "mean_bp": 66.7,
+        "sd_bp": 147.3,
+        "t": 1.92,
+        "last5_bp": [
+          224,
+          -49,
+          -24,
+          428,
+          359
+        ],
+        "note": "first 13 rebuilt from the recorded running mean and t (good to about +/-0.05 in t); bar is >= +10bp with t >= 2 at the 40-night review: not met"
+      }
     },
     "options": {
       "option_level": "none (re-checked 2026-11-09 16:27 ET get_accounts: still empty)",
