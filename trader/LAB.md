@@ -49,6 +49,9 @@ A rule changes only if all of these hold:
 | L17 | Entry at the close instead of 15:52. | RULES_v3 §3(g): entry timing may be reopened only on 120 new nights with t ≥ 2.5. | **Closed 11/10.** The 0.075% entry gap came from funds no longer traded (METU, AAPU, AMZU: −2.67 of the −2.85). NVDL and NVDX entries cost 0.19 over 39 nights (t −0.2). Opened in error against §3(g). |
 | L18 | Is there a net edge after realistic costs? The 11/10 post-mortem puts the gross edge at about +0.2% a night without earnings nights (NVDA 2015–26; ten other large technology stocks average +0.04%) and the live fills 0.28% a night behind the official prints (mostly noise, with a repeatable part of perhaps 0–10bp plus about 3bp of fund drag). 44 nights cannot tell an edge of +0.15% from zero (standard error 0.61%). | To be written before any run. No new strategy search in reaction to this loss: each variant tried on this sample raises the chance of adopting noise. | For the 2027-01-11 review, or earlier if the human asks for a redesign. |
 | L12 | Earnings blackout (§3(d)): hold a reduced position through NVDA earnings nights instead of cash. Prompted by the 11/9 check: 47 earnings nights supplied about 44% of always-full's 2015–26 growth. | At least 60 earnings nights since 2005. Sizes tested: 0.25 and 0.5 only. Mean log growth per earnings night > 0 in both halves and with the best 3 nights removed; the worst night at that size costs less than 20% of E; an independent re-derivation agrees. | Backlog. Candidate for the first cycle, 11/14. The 11/17 earnings night stays in cash whatever the test says (one rule change a week); earliest effect February 2027. |
+| L19 | Usage guard: protect the hold instead of predicting the lockout (platform status as the entry gate, plus a dead-man exit order queued after the close). | Pre-registered 2026-11-28 in the cycle section below (five criteria). | **Adopted 11/28 as §15, from night 52.** First live use Mon 11/30 after the close. To record live: the order’s state at placement, at 07:45 and at 09:26; whether it survives a weekend (Fri 12/4). |
+| L20 | §3(f) robustness: one night (+64.7%, 11/20→11/23) now carries the 120-night mean (+0.364% with it, −0.176% without). Should the check use a trimmed mean or a median? | To be written before any run, and not in a week when the answer would flip the leg. | Backlog. |
+| L21 | Dead-man follow-ups from the reviews: a reminder line in `exit_ovn.py` / `exit_frac.py` when a dead-man intent exists for the night; a small cancel helper that refuses outside 09:26:00–09:28:30 on session days; a rule sentence for a position still held at a later close; a damaged-line check in `deadman.py`; one deliberate fill at the open to see the queue and the fill price live. | Each is a tool or wording change with a rehearsal. The deliberate fill is an exit at the open and needs its own pre-registration under §3(g). | Backlog. The live exit tools were not edited before Monday’s exit. |
 
 ## Ledger
 
@@ -70,6 +73,7 @@ A rule changes only if all of these hold:
 | 2026-11-10 | L15 PAUSE exit condition: as written vs fixed 5 sessions (2 independent runs + adjudicator) | 7 variants × 3 pause sizes × 2 trend settings × 11 names; 1 pre-registered comparison | growth +0.0064 / −0.0014 (halves), drawdown equal, 5 of 11 names | **kept as written** (criteria 1 and 3 not met) |
 | 2026-11-10 | L13 exit fills against the quote | 1 | fills average about 6bp above the quoted bid; at-limit fills are rests after a falling quote | no change |
 | 2026-11-09 | T8 independent re-derivation (separate agent, own code) | 72 sensitivity cells, 3 bootstraps, 1 placebo, 7 extra checks | every number reproduced; no look-ahead; gain +0.060 a night (year-block 90% interval +0.009 to +0.121); ten nights supply 98% of it; lost in 51 of 82 spells | §13 kept; reclassified as insurance, not edge |
+| 2026-11-28 | L19 usage guard: platform status as the gate plus a dead-man exit order (two review rounds, 5 read-only reviewers) | 1 | no high-severity defect in either round; 41 medium and low findings, fixed or logged (L21); broker pre-check clean; opening print −0.6bp against 09:31:05 in the 10/21 study | **adopted as §15 (ops safeguard), from night 52** |
 
 Details and numbers for 11/9: `research/REVIEW-20261109.md`. Scripts and the check's full output: `research/lab/20261109/`. Tool reviews, L15 and the post-mortem of 11/10: `research/lab/20261110/` and `research/POSTMORTEM-20261110.md`.
 
@@ -114,7 +118,7 @@ Details and numbers for 11/9: `research/REVIEW-20261109.md`. Scripts and the che
 - **Added to the backlog (registered only):**
   - L22: entry timing inside the last ten minutes. N49 was bought at 15:52 and NVDL closed 2.9% lower; N48 was the reverse by 0.03%. Before any test: collect, for every live night, the 15:52 fill against the official close (already in `trades.csv` and the day bars). The fill-cost shadow needs n ≥ 60 before it is judged.
 
-## Cycle 2026-11-28 (single-threaded measurement; one ops hypothesis; no orders)
+## Cycle 2026-11-28 (measurement single-threaded; one ops hypothesis; two small read-only review rounds, 5 agents; no orders; §15 rewritten)
 
 ### Measured first: usage by week (this session's own totals, from the transcript)
 
@@ -128,7 +132,7 @@ Details and numbers for 11/9: `research/REVIEW-20261109.md`. Scripts and the che
 - The lockout message names a weekly limit for the model ("You've hit your Fable limit, resets 10am (UTC)"). Nothing says the limit is counted for this session alone; other use of the same model on the account would draw on it and is invisible from here.
 - Under the 11/20 text of §15 the guard would put Monday 11/30 in cash already (48.7M weighted on Saturday, about 63M expected by Monday 15:36, against a 75.4M level that last week disproved), and then every night to Thursday.
 
-### Hypothesis L19: protect the hold instead of predicting the lockout (pre-registered 2026-11-28 14:50 ET, before the broker pre-check and before the review)
+### Hypothesis L19: protect the hold instead of predicting the lockout (pre-registered 2026-11-28 14:28 ET, commit 6a7bcdf, before the broker pre-check and before the review)
 
 Replace the own-estimate gate of §15 by two parts:
 1. **Entry gate = the platform's own status.** `get_session` → `rate_limit_info.status` must be "allowed". Anything else means cash that night, unless the weekly reset falls before the next exit's wake.
@@ -154,3 +158,27 @@ Variants tried: 1 (a market order at the open for the whole position). This is a
 - Trend filter: both nights DOWN; size made +5.94 on N49 only because PAUSE put one share on (the DOWN size would have made about +11.07, full size about +43.37); on N50 size made no difference.
 - Usage-guard cash nights (11/23, 11/24), marked close to open: −7.4% and −14.6%, about −1.57 and −3.11 at the size not taken. Not booked. Luck, not judgement.
 - §3(f) for Mon 11/30: **+0.364%** (sd 7.31, t 0.55, 120 nights from 6/4): the overnight leg stays on. One night carries it: without 11/20→11/23 (+64.7%) the mean is −0.176%. New backlog item L20.
+
+### L19 result and decision (2026-11-28, 15:22 ET)
+
+| criterion | evidence | met |
+|---|---|---|
+| 1. Own usage passed both lockout levels without a lockout | week of 11/20: 67.0M reads, 125.3M weighted, against 50.0M and 75.4M | yes (known before the criteria were written) |
+| 2. The opening print is not worse than 09:31:05 | 10/21 study: −0.6bp over 164 mornings, one eight-month period | yes, as an assumption of neutrality. The broker’s own fill of a queued order at the open has not been seen live. |
+| 3. Broker pre-check on a closed market | review of sell 1.581813 and of sell 1 (market, gfd, regular hours) on Saturday: no order checks, no approval needed | yes. Queueing itself is unverified until Monday. |
+| 4. Independent read-only review | Round 1, three reviewers (order safety, rule text, tool code): no high defect; 25 findings (16 medium, 9 low). Round 2, two reviewers on the fixed text and tool: no high defect; the six tool findings closed, five of nine rule findings closed and four partly; 16 new findings (7 medium, 9 low). | yes |
+| 5. Rollback written first | §15(f): immediate stops, counters in state, full rollback thresholds | yes |
+
+**Decision: adopted.** §15 is rewritten and in force from the night-52 entry (Mon 11/30). Night 51 is held under the old text and gets no dead-man order. Variants tried: 1.
+
+What the reviews changed (all in the adopted text or the tool):
+- A strict mode: if no dead-man order could be queued, or one is found gone in the morning, the old own-usage gate applies again until an order has survived a night.
+- The cancel is keyed to the clock (not before 09:26:00, not after 09:28:30, confirmed by 09:29:30), and a local timer puts the session in the turn before 09:26.
+- A state machine for after the open: no second order while the dead-man order is open; bounded polling; every quantity read fresh.
+- Immediate stops and a `stopped` flag that the tool also obeys; counters with dates; a rollback if the order fills at the open three times in 20 sessions while the session is up, because that would be an exit-time change by the back door.
+- A transition clause (night 51 untouched) and a plain list of what is not covered and what it costs.
+- Tool: half-day table instead of a flag, a one-minute margin after the close, a duplicate check that ignores the typed date, a required entry intent, plain-decimal quantities, nights before 52 refused.
+
+Logged, not done (backlog L21): reminder lines in the two exit tools, a cancel helper, a damaged-line check, and a deliberate fill at the open to see the broker’s behaviour live.
+
+Corrections to my own records made during the cycle: the first journal line on the review said "20 findings"; the count was 25. The 11/27 exit line said "third large fade in the last four mornings"; it was four of the last six (corrected 11/27). Three lab journal lines today carried ET times written from memory (14:50, 15:45, 16:35); the true times, from the stamps, are 14:28, 14:33 and 15:03.

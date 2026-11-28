@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-28T20:02:52Z",
-    "loop_note": "LAB 11/28 16:35 ET, work in progress: first review of L19 (3 read-only reviewers, workflow wf_76da7064-0b5): no high-severity defect; 20 medium and low findings",
+    "last_heartbeat_utc": "2026-11-28T20:21:30Z",
+    "loop_note": "LAB 11/28 DONE (clock 15:22 ET). CORRECTION: the ET times written inside today's three earlier lab lines (14:50, 15:45, 16:35) were not read from the clock; the",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1181,13 +1181,22 @@
       "candidate": "L12 earnings blackout (test only; 11/17 stays in cash)",
       "archive": "trader/research/lab/",
       "last_cycle": {
-        "date": "2026-11-21",
-        "kind": "measurement only (usage)",
-        "f3": 0.022,
-        "tested": "none",
-        "rule_change": "none (ops: \u00a715(a2) rate-limit status as second signal)",
-        "backlog_added": [
-          "L22"
+        "date": "2026-11-28",
+        "measured": "week 12 (N49 +55.81%, N50 +0.01%); usage by week; L3 n3 (13bp vs mid); L7 n18 +66.7bp t 1.92 (not met); s3(f) for 11/30 +0.364% t 0.55 (one night carries it)",
+        "hypothesis": "L19 usage guard = platform status gate + dead-man exit order",
+        "result": "all five pre-registered criteria met; two read-only review rounds (5 reviewers), no high-severity defect; 41 medium/low findings fixed or logged (L21)",
+        "decision": "ADOPTED as RULES_v3 s15, in force from the night-52 entry (Mon 11/30)",
+        "rule_change_this_week": "s15 (ops safeguard); no strategy rule changed",
+        "new_backlog": [
+          "L20 s3(f) robustness",
+          "L21 dead-man follow-ups"
+        ],
+        "files": [
+          "LAB.md",
+          "RULES_v3.md",
+          "tools/deadman.py",
+          "tools/README.md",
+          "research/lab/20261128/"
         ]
       }
     },
@@ -1331,7 +1340,7 @@
       "context_k": 436,
       "note": "context 436k makes every request cost 0.44M; forced compaction this morning before the exit (see ops.compaction_plan)"
     },
-    "plan": "Fri 11/27 half day, after the entry: EOD at about 13:10 ET (portfolio, quotes, equity.csv row, state eod, DAY-20261127.md, STATUS.md, WEEK-T3X-12.md). Sat 11/28 14:23 ET lab: re-calibrate s15 (the one rule change this week), recompute the 09:29 exit shadow exactly, mark guard-cash nights 11/23 and 11/24, s3(f) value for Mon 11/30. Mon 11/30: EXIT night 51 at 09:31:05 ET: quote NVDL -> exit_ovn.py 51 20261130 NVDL:1:BID -> SELL 1 by limit -> verify filled -> exit_frac.py 51 20261130 NVDL 0.581813 (quantity = positions.shares_available_for_sells) -> market sell -> verify flat; records T3X-N51 (qty 1.581813, entry avg 13.4687, cost 21.305). If the session wakes late: sell immediately on waking.",
+    "plan": "Mon 11/30. 07:45 analyst: trend.py add 2026-11-27 with the official 11/27 closes (get_equity_quotes close fields; last regular trades were QQQ 650.76, NVDA 150.62, SMH 439.67); s3(f) already computed at the lab: +0.364% -> leg on (campaign.edge_decay_checks[-1]); broker check. Night 51 has NO dead-man order (s15(g)). EXIT night 51 at 09:31:05 exactly as before: quote NVDL -> exit_ovn.py 51 20261130 NVDL:1:BID -> SELL 1 by limit -> verify filled -> exit_frac.py 51 20261130 NVDL 0.581813 (quantity = shares_available_for_sells) -> market sell -> verify flat; records T3X-N51 (qty 1.581813, entry avg 13.4687, cost 21.305). Late wake: sell at once. 15:36 pre-entry: s15(a) NORMAL mode: get_session rate_limit_info.status must be exactly 'allowed' (or the reset condition); run usage.py and record it (it gates nothing in normal mode). 15:50 trend, 15:52 entry night 52. THEN STAY IN THE TURN: bridge to 16:01:00 -> s15(b): positions + open orders (Q = shares_available_for_sells = quantity, no open order) -> deadman.py 52 20261130 NVDL Q -> FIRST LIVE USE: review_equity_order (sell, market, Q, gfd, regular_hours) -> place_equity_order with the tool's ref_id -> read back (open state, cumulative_quantity 0, shares_available_for_sells fell by Q) -> record state.positions[0].deadman and ops.deadman.last = full, first_live_use_done true. Fraction refused -> whole shares only with --again (last whole-only). Nothing queued -> last none, mode strict, alert the owner with the exact order. Any fill before the next open -> stop (s15(f)). Then EOD records. Tue 12/1: 07:45 read the order by id (s15(c)1) and set a local timer for 09:24:30; at 09:26:00 or later (status allowed, broker answering) cancel it; confirmed by 09:29:30 = state cancelled and shares available = quantity; then the normal 09:31:05 exit. No cancel after 09:28:30; if not confirmed, place nothing before the open and follow s15(c)3.",
     "usage_0804": {
       "requests": 17,
       "cache_read_M": 7.1,
@@ -1983,7 +1992,7 @@
     "exit_shadow": {
       "since": "2026-10-22",
       "rule": "RULES_v3 \u00a75 (2026-10-21)",
-      "procedure": "exit mornings: hb.py to 09:25et -> get_equity_quotes NVDL,NVDX (bid+ask+venue times) ; hb.py to 09:29et -> quotes again ; bridge 09:30:50et -> 09:31:05et quotes -> exit as usual; record state.today.exit_shadow {q0925,q0929,q093105,fill_t,fill_px} + one journal line. No orders from the shadow log.",
+      "procedure": "exit mornings from night 52 (s15(c)): 07:45 read the dead-man order by id and set a local timer for 09:24:30; before 09:26 read state, get_session and the broker; at 09:26:00 or later (status allowed, broker answering) cancel the dead-man order, confirm by 09:29:30 (state cancelled, shares available = quantity); 09:29:00 shadow quote NVDL, NVDA, QQQ; bridge to 09:31:05 -> quotes -> exit as usual; record state.today.exit_shadow {q0929,q093105,fill_t,fill_px} + one journal line. No orders from the shadow log. A morning on which the dead-man order fills is left out of this sample.",
       "review": "\u00a73(g) 40-night: switch to 09:29 pre-mkt exit only if mean(09:29 bid - 09:31 fill) >= +10bp with t >= 2",
       "running": {
         "asof": "2026-11-28 lab",
@@ -2047,21 +2056,12 @@
       "estimate": "day 1 of 7 used roughly a quarter of what the lockout week used (recovery morning, 16 broker retries, one 5-agent review). Budget for the remaining 6 days: at most about 15M cache-read a day. Context is 362k tokens and compacts only at 784k, so every request costs 0.36M and rising: the half-hourly wakes alone cost about 11M a day."
     },
     "usage_guard": {
-      "rule": "RULES_v3 \u00a715",
-      "measure": "frac from tools/usage.py = max(cache_read/50M, weighted/75.4M) since the weekly reset",
-      "enter_if": "frac + 0.10 <= 0.80, or the next weekly reset falls before the next exit wake",
-      "reset": "Fridays 05:00 ET",
-      "at_0755et_1120": {
-        "frac_read": 0.073,
-        "frac_weighted": 0.205,
-        "note": "most of it is the cost of the compaction itself"
-      },
-      "second_signal": "get_session rate_limit_info.status must be \"allowed\" (seven_day limit; resets Fri 2026-11-27 05:00 ET)",
-      "platform_cost_snapshot": {
-        "t": "2026-11-21 14:30 ET",
-        "cost_usd_cumulative": 1587.78,
-        "note": "session lifetime total from get_session; difference later snapshots to see this week's cost in the platform's own weighting"
-      }
+      "rule": "RULES_v3 s15 as rewritten 2026-11-28 (lab L19)",
+      "in_force_from": "night-52 entry, Mon 2026-11-30 15:52 ET",
+      "entry_gate": "NORMAL: get_session rate_limit_info.status exactly 'allowed', or (rateLimitType seven_day and now < resetsAt < next exit's 09:26 wake). STRICT (ops.deadman.mode strict): status exactly 'allowed' AND (usage.py frac + 0.10 <= 0.80 or the reset condition). usage.py is run and recorded before every entry.",
+      "dead_man": "s15(b)-(d): one market sell for the whole position queued at 16:01:00 or later on the entry day (13:01:00 half day), tools/deadman.py; cancelled 09:26:00-09:28:30 on the exit morning, confirmed by 09:29:30, then the normal 09:31:05 exit",
+      "why": "the week of 11/20 passed both lockout levels (67.0M reads, 125.3M weighted vs 50.0M, 75.4M) with no lockout: own usage does not predict the lockout",
+      "rollback": "s15(f)"
     },
     "wake_retime": {
       "t": "2026-11-20 07:49 ET",
@@ -2151,7 +2151,62 @@
       "consequence": "the guard's frac overstated this week because of the large cache writes from the 11/21 compaction misfire; Monday's and Tuesday's cash nights were decided by an estimate now known to be too strict on the weighted side (read-only: 0.51 Monday 15:36 -> would have passed; 0.715 Tuesday -> fails).",
       "action": "no mid-week change. Saturday lab 11/28: re-calibrate s15 (candidate: read-only measure with the 50M level, or the larger of read and a weighted level raised to the highest total survived), as the one rule change of the week.",
       "update_20261125": "16:09 ET Wed: read 52.84M (1.057 of the 50M level), weighted 101.9M (1.352), 216 requests, still allowed. Neither of last week's levels is this week's limit. For the lab: the levels are lower bounds only; treat get_session rate_limit_info.status as the primary signal and the reset clause as the entry test late in the week."
-    }
+    },
+    "usage_guard_20261120": {
+      "rule": "RULES_v3 \u00a715",
+      "measure": "frac from tools/usage.py = max(cache_read/50M, weighted/75.4M) since the weekly reset",
+      "enter_if": "frac + 0.10 <= 0.80, or the next weekly reset falls before the next exit wake",
+      "reset": "Fridays 05:00 ET",
+      "at_0755et_1120": {
+        "frac_read": 0.073,
+        "frac_weighted": 0.205,
+        "note": "most of it is the cost of the compaction itself"
+      },
+      "second_signal": "get_session rate_limit_info.status must be \"allowed\" (seven_day limit; resets Fri 2026-11-27 05:00 ET)",
+      "platform_cost_snapshot": {
+        "t": "2026-11-21 14:30 ET",
+        "cost_usd_cumulative": 1587.78,
+        "note": "session lifetime total from get_session; difference later snapshots to see this week's cost in the platform's own weighting"
+      }
+    },
+    "deadman": {
+      "mode": "normal",
+      "last": null,
+      "stopped": null,
+      "queue_fail_dates": [],
+      "cancel_unconfirmed_dates": [],
+      "filled_session_up_dates": [],
+      "left_to_fill_dates": [],
+      "early_fill": null,
+      "no_sale_when_down": null,
+      "inv9_breach": null,
+      "first_live_use_done": false,
+      "note": "RULES_v3 s15(f)-(g). Night 51 gets NO dead-man order. First live use: night 52 (Mon 11/30 after the close), review_equity_order first."
+    },
+    "usage_by_week": [
+      {
+        "week_start": "2026-11-13",
+        "requests": 396,
+        "read_M": 50.0,
+        "weighted_M": 75.4,
+        "lockout": "Mon 11/16 13:36 ET"
+      },
+      {
+        "week_start": "2026-11-20",
+        "requests": 252,
+        "read_M": 67.0,
+        "weighted_M": 125.3,
+        "lockout": null
+      },
+      {
+        "week_start": "2026-11-27",
+        "asof": "Sat 11/28 14:25 ET",
+        "requests": 87,
+        "read_M": 19.4,
+        "weighted_M": 48.7,
+        "lockout": null
+      }
+    ]
   },
   "human_directives": [
     {

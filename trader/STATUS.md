@@ -1,12 +1,12 @@
 # T3X STATUS: Overnight Engine (started 2026-09-09)
 
-**Mode:** IN_POSITION_OVERNIGHT (as of 13:01 ET Fri 11/27, half day). PAUSE ended Mon 11/23.
-- **Night 51 entered Fri 11/27 at 12:52:** NVDL 1.581813 at an average of 13.4687 (cost 21.305, 25% of equity). This is the DOWN-trend size: QQQ is 5.5% under its 200-day average. Weekend hold; **exit Mon 11/30 at 09:31:05** (the whole share by limit, then the fraction by market: `tools/exit_ovn.py`, then `tools/exit_frac.py`).
-- Night 50 sold Fri 11/27 at 13.5628 / 13.5751 against a 13.5666 entry: +0.00. NVDL opened +3.2% and gave it all back before the 09:31:05 sale.
-- Night 49 sold Mon 11/23 at 16.57 against a 10.635 entry: +5.94 (+55.8%).
-- Monday and Tuesday nights (11/23, 11/24) were kept in cash by the usage guard (RULES_v3 s15). Marked close to open they would have lost about 1.57 and 3.11 at the size not taken; that was luck. The guard's estimate was too strict and is re-calibrated at the 11/28 lab (`state.ops.usage_calibration_note`).
-- s3(f) edge check for Mon 11/23: **+0.022%**, so the overnight leg stays on. Next check Mon 11/30.
-- Exit timing: the 09:29 quote has averaged about 0.67% above the 09:31 sale over 18 measured mornings (close to, not over, the pre-set bar). Recomputed exactly at the 11/28 lab.
+**Mode:** IN_POSITION_OVERNIGHT (as of the Sat 11/28 lab). PAUSE ended Mon 11/23.
+- **Night 51 entered Fri 11/27 at 12:52:** NVDL 1.581813 at an average of 13.4687 (cost 21.305, 25% of equity). This is the DOWN-trend size: QQQ is 5.5% under its 200-day average. Weekend hold; **exit Mon 11/30 at 09:31:05** (the whole share by limit, then the fraction by market: `tools/exit_ovn.py`, then `tools/exit_frac.py`). Night 51 has no dead-man order.
+- **New from the night-52 entry (Mon 11/30): the dead-man exit order (RULES_v3 s15, rewritten at the 11/28 lab).** After the close on each entry day one market sell for the whole position is queued at the broker for the next open (`tools/deadman.py`, 16:01:00 or later). On the exit morning it is cancelled between 09:26:00 and 09:28:30 and the normal 09:31:05 exit runs. If the session is locked out or the broker link is down, the broker sells at the open. First live use Monday after the close, through a broker order review first.
+- **The usage guard no longer predicts the lockout.** The week of 11/20 used more than the week that was locked out and was not locked out. The entry gate is now the platform's own status ("allowed"); the old own-usage test applies again only in strict mode, after a night on which no dead-man order could be queued. State: `state.ops.deadman`.
+- Night 50 sold Fri 11/27 for +0.00; night 49 sold Mon 11/23 for +5.94 (+55.8%).
+- s3(f) edge check for Mon 11/30: **+0.364%** (t 0.55), so the overnight leg stays on. One night carries it (+64.7% on 11/20 to 11/23); without it the mean is -0.176% (lab backlog L20).
+- Exit timing: the 09:29 quote has averaged 0.67% above the 09:31 sale over 18 measured mornings (t 1.92, bar 2.0 at the 40-night review). No change.
 - The day leg is SUSPENDED.
 
 **Equity:** 85.70 at the 11/27 close (cash 63.93 + NVDL 1.581813 marked 13.76).
@@ -15,7 +15,7 @@
 
 **Campaign:** 50 nights closed, -18.87 on the strategy basis (22 wins, 27 losses, 1 flat; nights 46 and 47 are marked, not filled). In the account the same nights total -16.85. Night 51 is open.
 
-**Running lean** (`state.ops.usage_discipline`, `state.ops.usage_guard`): idle wakes are answered with one line; one commit at the end of the day; no multi-agent reviews unless a task cannot be done safely without one. Context 196k tokens after the 11/27 compaction (auto-compaction at 784k; the measured trigger rule is in `state.ops.compaction_plan`). The weekly reset is Fridays 05:00 ET. Usage at the 11/27 close: 29% of last week's lockout level on the plain count, 53% on the weighted estimate; the platform reports the session as allowed.
+**Running lean** (`state.ops.usage_discipline`, `state.ops.usage_guard`): idle wakes are answered with one line; one commit at the end of the day; multi-agent work only where a rule change needs an independent check (the 11/28 lab used five small read-only reviewers, about 1.1M tokens). Context about 330k tokens (auto-compaction at 784k; the measured trigger rule is in `state.ops.compaction_plan`). The weekly reset is Fridays 05:00 ET. Usage by week: `state.ops.usage_by_week`.
 
 **Waiting on the owner:** usage (extra usage / cheaper model / as is); ultracode on or off; hourly instead of half-hourly wakes; the watchdog task; a daily "sale done" alert.
 

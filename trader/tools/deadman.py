@@ -18,12 +18,15 @@
 #    broker rejected or cancelled the first order, or the quantity must change, and NO order is open on the symbol).
 #  - an exit intent for the night stops the tool (the position is being sold); --again overrides it for the rare
 #    case of a failed exit with the shares still held and no open order.
+#  - state.ops.deadman.stopped set (RULES_v3 §15(f) immediate stop): refused, no override.
 #  - nights before 52 are refused: §15 is in force from the night-52 entry (2026-11-30); night 51 has no dead-man.
 # It appends an INV-12 intent line to orders.jsonl and prints the quantity and ref_id.
 import sys, os, json, uuid, datetime, re, zoneinfo
 from decimal import Decimal, InvalidOperation
 _DEFAULT_ORD = '/home/user/test-trading/trader/orders.jsonl'
 ORD = os.environ.get('T3X_ORDERS') or _DEFAULT_ORD
+_DEFAULT_STATE = '/home/user/test-trading/trader/state.json'
+STATE = os.environ.get('T3X_STATE') or _DEFAULT_STATE
 ET = zoneinfo.ZoneInfo('America/New_York')
 MAX_QTY = Decimal('60')            # sanity bound: far above any position this account can hold
 FIRST_NIGHT = 52                   # §15(g) transition
@@ -43,7 +46,15 @@ n = str(int(n))
 if int(n) < FIRST_NIGHT: die(f"night {n} is before night {FIRST_NIGHT}: §15 applies from the night-{FIRST_NIGHT} entry; earlier nights get no dead-man order")
 if not re.fullmatch(r'[A-Z]{1,6}', sym): die(f"SYM must be 1-6 letters, got {a[2]!r}")
 if ORD != _DEFAULT_ORD: print(f"NOTE: T3X_ORDERS override active: intent log is {ORD}")
-if not re.fullmatch(r'[0-9]{1,3}(\.[0-9]{1,6})?', a[3]):
+if STATE != _DEFAULT_STATE and not (dry or ORD != _DEFAULT_ORD): die("T3X_STATE is a rehearsal aid: it works only with --dry or together with T3X_ORDERS")
+try:
+    with open(STATE) as fh: _st = json.load(fh)
+    stopped = ((_st.get('ops') or {}).get('deadman') or {}).get('stopped')
+except Exception as e:
+    die(f"cannot read {STATE} ({type(e).__name__}): the tool must see state.ops.deadman.stopped before it issues an order")
+if stopped: die(f"dead-man orders are STOPPED (state.ops.deadman.stopped = {json.dumps(stopped)[:200]}): RULES_v3 section 15(f). "
+                "Only a lab decision or the human lifts this")
+if not re.fullmatch(r'[0-9]{1,3}(\.[0-9]{1,6}0*)?', a[3]):
     die(f"QTY must be a plain decimal with at most 6 decimals (as get_equity_positions prints it), got {a[3]!r}; "
         "if the broker itself reports more decimals, round DOWN to 6")
 try: q = Decimal(a[3])
@@ -82,7 +93,7 @@ print(f"clock guard passed: {now:%a %H:%M:%S} ET (today's guard window 09:20:00 
 # --- intent log -------------------------------------------------------------------------------------------------
 coid = f"T3X-{day}-{n}-{sym}-DM"
 dm_pat = re.compile(rf"^T3X-\d{{8}}-{n}-{sym}-DM$")
-exit_pat = re.compile(rf"^T3X-\d{{8}}-{n}-{sym}-XF?$")
+exit_pat = re.compile(rf"^T3X-\d{{8}}-{n}-{sym}-X(F|2)?$")
 entry_ids = {f"T3X-{day}-{n}-{sym}-E", f"T3X-{day}-{n}-{sym}-EF"}
 prev = None; exits = []; has_entry = False
 if os.path.exists(ORD):
@@ -97,9 +108,11 @@ if os.path.exists(ORD):
             elif c in entry_ids: has_entry = True
 if not has_entry:
     die(f"no entry intent T3X-{day}-{n}-{sym}-E or -EF in the intent log: check NIGHT, ENTRYDATE (the ENTRY date, not today) and SYM")
-if age > 5 and not again:
-    die(f"entry date {day} is {age} days back: a night is not normally held that long. If the shares are really still held "
-        "after a failed exit, confirm with get_equity_positions and run again with --again")
+if age > 5:
+    if not again:
+        die(f"entry date {day} is {age} days back: a night is not normally held that long. If the shares are really still held "
+            "after a failed exit, confirm with get_equity_positions and run again with --again")
+    print(f"--again: overriding: entry date {day} is {age} days back. Continue ONLY if get_equity_positions still shows the shares.")
 if exits:
     msg = (f"an exit intent for night {n} {sym} already exists ({exits[-1]}): the position is being sold or is sold.")
     if again: print("--again: overriding: " + msg + " Continue ONLY if get_equity_positions still shows the shares and get_equity_orders shows NO open order on the symbol.")
@@ -119,7 +132,7 @@ d = {"t": datetime.datetime.now(datetime.timezone.utc).isoformat(), "coid": coid
      "side": "sell", "qty": qs, "type": "market", "tif": "gfd", "hours": "regular_hours",
      "rule": "RULES_v3 §15(b) dead-man exit order: queued after the close, cancelled at 09:26 on the exit morning before the §5 exit",
      "note": f"night {n} dead-man exit (placed {now:%Y-%m-%d %H:%M:%S} ET)"}
-if again and (prev or exits): d["again"] = True
+if again and (prev or exits or age > 5): d["again"] = True
 lead = ''
 if os.path.exists(ORD) and os.path.getsize(ORD) > 0:
     with open(ORD, 'rb') as fh:
@@ -127,3 +140,4 @@ if os.path.exists(ORD) and os.path.getsize(ORD) > 0:
         if fh.read(1) != b'\n': lead = '\n'
 with open(ORD, 'a') as fh: fh.write(lead + json.dumps(d) + "\n")
 print(sym, qs, d['ref_id'])
+if ORD != _DEFAULT_ORD: print(f"WARNING: the intent went to {ORD}, NOT to the real intent log: do not send this ref_id to the broker")
