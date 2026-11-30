@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-30T14:32:35Z",
-    "loop_note": "N51 records written to state (the first attempt failed on a string-format error after the trade row and journal line were already committed): night_returns 51, ",
+    "last_heartbeat_utc": "2026-11-30T20:37:48Z",
+    "loop_note": "PRE-ENTRY 15:36 ET: get_session rate_limit_info = status allowed_warning, type seven_day_overage_included, resetsAt Fri 12/4 05:00 ET, isUsingOverage false (fir",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1351,7 +1351,7 @@
       "frac_weighted": 0.921,
       "context_now_k": 413
     },
-    "plan": "Mon 11/30. 07:45 analyst: trend.py add 2026-11-27 with the official 11/27 closes (get_equity_quotes close fields; last regular trades were QQQ 650.76, NVDA 150.62, SMH 439.67); s3(f) already computed at the lab: +0.364% -> leg on (campaign.edge_decay_checks[-1]); broker check. Night 51 has NO dead-man order (s15(g)). EXIT night 51 at 09:31:05 exactly as before: quote NVDL -> exit_ovn.py 51 20261130 NVDL:1:BID -> SELL 1 by limit -> verify filled -> exit_frac.py 51 20261130 NVDL 0.581813 (quantity = shares_available_for_sells) -> market sell -> verify flat; records T3X-N51 (qty 1.581813, entry avg 13.4687, cost 21.305). Late wake: sell at once. 15:36 pre-entry: s15(a) NORMAL mode: get_session rate_limit_info.status must be exactly 'allowed' (or the reset condition); run usage.py and record it (it gates nothing in normal mode). 15:50 trend, 15:52 entry night 52. THEN STAY IN THE TURN: bridge to 16:01:00 -> s15(b): positions + open orders (Q = shares_available_for_sells = quantity, no open order) -> deadman.py 52 20261130 NVDL Q -> FIRST LIVE USE: review_equity_order (sell, market, Q, gfd, regular_hours) -> place_equity_order with the tool's ref_id -> read back (open state, cumulative_quantity 0, shares_available_for_sells fell by Q) -> record state.positions[0].deadman and ops.deadman.last = full, first_live_use_done true. Fraction refused -> whole shares only with --again (last whole-only). Nothing queued -> last none, mode strict, alert the owner with the exact order. Any fill before the next open -> stop (s15(f)). Then EOD records. Tue 12/1: 07:45 read the order by id (s15(c)1) and set a local timer for 09:24:30; at 09:26:00 or later (status allowed, broker answering) cancel it; confirmed by 09:29:30 = state cancelled and shares available = quantity; then the normal 09:31:05 exit. No cancel after 09:28:30; if not confirmed, place nothing before the open and follow s15(c)3.",
+    "plan": "Mon 11/30 after 15:36: NO ENTRY tonight (s15(a): status allowed_warning). 15:50: trend.py state --log and a 15:52 NVDL quote for the shadow record only (size not taken). 16:09: EOD records (E 85.37 all cash), DAY-20261130.md, STATUS.md. Tue 12/1 07:45: add official closes; get_session status; no exit due (flat). Each entry day: s15(a) again. While the status is not exactly 'allowed' there is no entry, except under the reset condition (Thu 12/3 entry: resetsAt Fri 05:00 falls before Fri's 09:26 wake; the rule names type 'seven_day' and the platform now reports 'seven_day_overage_included': decide Thursday from the reading then, and say so). First live dead-man order moves to the next night actually entered: deadman.py 52 <ENTRYDATE> NVDL Q with review_equity_order first.",
     "exit": {
       "night": 51,
       "t": "09:31:15.78 ET (1 share) / 09:31:27.73 ET (fraction)",
@@ -1406,7 +1406,32 @@
         "sum_sq": 517862
       }
     },
-    "pause_check": "E 85.37 all cash after the exit, above 82.89: no PAUSE; tonight sized by the 15:50 trend read"
+    "pause_check": "E 85.37 all cash after the exit, above 82.89: no PAUSE; tonight sized by the 15:50 trend read",
+    "pre_entry": {
+      "t": "15:36 ET",
+      "rate_limit_info": {
+        "isUsingOverage": false,
+        "rateLimitType": "seven_day_overage_included",
+        "resetsAt": 1796378400,
+        "status": "allowed_warning"
+      },
+      "usage": {
+        "requests": 157,
+        "cache_read_M": 35.57,
+        "weighted_M": 79.0,
+        "frac_read": 0.711,
+        "frac_weighted": 1.047,
+        "context_now_k": 182
+      },
+      "deadman_mode": "normal",
+      "gate": "s15(a) NORMAL: status must be exactly 'allowed' or the reset condition must hold. Status is 'allowed_warning' (first time seen); reset condition fails (resetsAt Fri 12/4 05:00 ET is after Tue's 09:26 exit wake; type is not 'seven_day').",
+      "decision": "NO ENTRY: cash tonight (night 52 not opened; no dead-man order, nothing to protect)"
+    },
+    "entry_skip": {
+      "night_not_opened": 52,
+      "reason": "usage gate s15(a): platform status allowed_warning",
+      "shadow": "15:50 trend read and 15:52 quote recorded for the size not taken; realized at Tue's open"
+    }
   },
   "schedule": {
     "t2x-analyst": "trig_0179RCFwe8dJe1xYhbf4fNhb",
@@ -2072,6 +2097,22 @@
           "pct": -14.6,
           "usd_at_21.31": -3.11
         }
+      },
+      {
+        "date": "2026-11-30",
+        "rule": "s15(a) NORMAL mode (11/28 text)",
+        "status": "allowed_warning",
+        "rateLimitType": "seven_day_overage_included",
+        "usage": {
+          "requests": 157,
+          "cache_read_M": 35.57,
+          "weighted_M": 79.0,
+          "frac_read": 0.711,
+          "frac_weighted": 1.047,
+          "context_now_k": 182
+        },
+        "size_not_taken": "pending 15:50 trend read",
+        "realized": "pending Tue 12/1 open"
       }
     ],
     "usage_calibration_note": {
