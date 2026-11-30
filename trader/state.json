@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-28T20:21:30Z",
-    "loop_note": "LAB 11/28 DONE (clock 15:22 ET). CORRECTION: the ET times written inside today's three earlier lab lines (14:50, 15:45, 16:35) were not read from the clock; the",
+    "last_heartbeat_utc": "2026-11-30T12:46:50Z",
+    "loop_note": "ANALYST Mon 11/30 07:46 ET: official 11/27 closes added (QQQ 650.99, NVDA 150.49, SMH 440.06; NVDL 13.80). Premarket NVDL 13.08/13.09 (-5.2% vs close, -2.9% vs ",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1302,185 +1302,44 @@
   ],
   "open_orders": [],
   "today": {
-    "date": "2026-11-27",
-    "half_day": "market closes 13:00 ET",
-    "exit_done": true,
-    "entry_done": true,
-    "eod_done": true,
-    "official_closes_20261125": {
-      "QQQ": 633.93,
-      "NVDA": 149.3,
-      "SMH": 422.46,
-      "NVDL": 13.57,
-      "added_to_trend": true
+    "date": "2026-11-30",
+    "half_day": false,
+    "exit_done": false,
+    "entry_done": false,
+    "eod_done": false,
+    "official_closes_20261127": {
+      "QQQ": 650.99,
+      "NVDA": 150.49,
+      "SMH": 440.06,
+      "NVDL": 13.8,
+      "note": "E at the official 11/27 close = 63.93 + 1.581813 x 13.80 = 85.76 (the equity.csv row uses the last regular trade 13.76: 85.70)"
     },
     "premarket": {
       "t": "07:46 ET",
-      "NVDA": 153.1,
-      "NVDA_vs_close_pct": 2.55,
-      "NVDL_bid": 14.22,
-      "NVDL_ask": 14.25,
-      "NVDL_vs_close_pct": 4.79,
-      "NVDL_vs_entry_pct": 4.81,
-      "QQQ": 647.92,
-      "QQQ_vs_close_pct": 2.21,
-      "SMH": 438.43
+      "NVDL": "13.08 x 13.09 (-5.2% vs close 13.80; -2.9% vs entry avg 13.4687)",
+      "NVDA": "146.85 (-2.4%)",
+      "QQQ": "655.57 (+0.7%)",
+      "SMH": "446.4 (+1.4%)"
     },
     "broker_check": {
       "t": "07:46 ET",
-      "positions": "NVDL 1.570586 (avg 13.57; all available to sell)",
-      "open_orders": 0,
-      "total_value": 86.32,
-      "cash": 63.93
-    },
-    "trade_approval": "off (read 07:46 ET)",
-    "usage_0746": {
-      "week": "new week from Fri 05:00 ET",
-      "requests": 1,
-      "context_k": 436,
-      "note": "context 436k makes every request cost 0.44M; forced compaction this morning before the exit (see ops.compaction_plan)"
-    },
-    "plan": "Mon 11/30. 07:45 analyst: trend.py add 2026-11-27 with the official 11/27 closes (get_equity_quotes close fields; last regular trades were QQQ 650.76, NVDA 150.62, SMH 439.67); s3(f) already computed at the lab: +0.364% -> leg on (campaign.edge_decay_checks[-1]); broker check. Night 51 has NO dead-man order (s15(g)). EXIT night 51 at 09:31:05 exactly as before: quote NVDL -> exit_ovn.py 51 20261130 NVDL:1:BID -> SELL 1 by limit -> verify filled -> exit_frac.py 51 20261130 NVDL 0.581813 (quantity = shares_available_for_sells) -> market sell -> verify flat; records T3X-N51 (qty 1.581813, entry avg 13.4687, cost 21.305). Late wake: sell at once. 15:36 pre-entry: s15(a) NORMAL mode: get_session rate_limit_info.status must be exactly 'allowed' (or the reset condition); run usage.py and record it (it gates nothing in normal mode). 15:50 trend, 15:52 entry night 52. THEN STAY IN THE TURN: bridge to 16:01:00 -> s15(b): positions + open orders (Q = shares_available_for_sells = quantity, no open order) -> deadman.py 52 20261130 NVDL Q -> FIRST LIVE USE: review_equity_order (sell, market, Q, gfd, regular_hours) -> place_equity_order with the tool's ref_id -> read back (open state, cumulative_quantity 0, shares_available_for_sells fell by Q) -> record state.positions[0].deadman and ops.deadman.last = full, first_live_use_done true. Fraction refused -> whole shares only with --again (last whole-only). Nothing queued -> last none, mode strict, alert the owner with the exact order. Any fill before the next open -> stop (s15(f)). Then EOD records. Tue 12/1: 07:45 read the order by id (s15(c)1) and set a local timer for 09:24:30; at 09:26:00 or later (status allowed, broker answering) cancel it; confirmed by 09:29:30 = state cancelled and shares available = quantity; then the normal 09:31:05 exit. No cancel after 09:28:30; if not confirmed, place nothing before the open and follow s15(c)3.",
-    "usage_0804": {
-      "requests": 17,
-      "cache_read_M": 7.1,
-      "cache_write_M": 1.54,
-      "weighted_M": 29.3,
-      "frac_read": 0.142,
-      "frac_weighted": 0.388,
-      "context_now_k": 109
-    },
-    "exit": {
-      "night": 50,
-      "t": "09:31:16.713 ET (1 share, limit) / 09:31:31.249 ET (0.570586, market)",
-      "order_id": "6b099434-5325-4511-b347-20485e4203f9",
-      "frac_order_id": "6b099443-d6f5-4961-b771-78cac183c02f",
-      "limit": 13.55,
-      "fill": 13.5628,
-      "frac_fill": 13.5751,
-      "avg_fill": 13.5673,
-      "bid_093105": 13.58,
-      "ask_093105": 13.59,
-      "open_print": 14.0,
-      "entry": 13.5666,
-      "cost": 21.3075,
-      "proceeds": 21.3086,
-      "pnl": 0.0,
-      "pnl_exact": 0.0011,
-      "pct": 0.01,
-      "cash_after": 85.24,
-      "note": "first live fractional SELL: review_equity_order clean (no order checks, no approval needed), filled 0.12 s after placement, 0.5c under the bid at review time (13.59)"
-    },
-    "exit_shadow": {
-      "q0929": {
-        "bid": 14.05,
-        "ask": 14.09,
-        "NVDA": "152.15/152.28",
-        "QQQ": "646.16/646.24"
-      },
-      "q093105": {
-        "bid": 13.58,
-        "ask": 13.59,
-        "NVDA": "149.53/149.57",
-        "QQQ": "644.07/644.16"
-      },
-      "fill_t": "09:31:16.713",
-      "fill_px": 13.5628,
-      "bid0929_minus_fill_bp": 359,
-      "running": "about n18 mean +67bp, t about 1.9 (approximate; recompute exactly from the per-night journal lines at the lab). Test: >= +10bp at t >= 2 at the 40-night review. Note: a 09:29 pre-market sale can only be a whole-share limit order; a fractional remainder can only be sold in regular hours.",
-      "open_fade": "NVDL opened 14.00 (+3.17% vs close 13.57) and was 13.58 bid 65 s later (-3.0% from the opening print); NVDA opened 151.82 (+1.69%) and was 149.53 bid at 09:31:05 (+0.15%); QQQ opened 645.73 (+1.86%), 644.07 at 09:31:05"
-    },
-    "pre_entry_1236": {
-      "flat": true,
-      "cash": 85.24,
-      "open_orders": 0,
-      "approvals_required": false,
-      "stop_flag": false,
-      "usage": {
-        "requests": 48,
-        "cache_read_M": 11.57,
-        "weighted_M": 36.0,
-        "frac_read": 0.231,
-        "frac_weighted": 0.478
-      },
-      "s15": "0.478 + 0.10 = 0.578 <= 0.80 -> pass; get_session rate_limit_info.status allowed (seven_day, resets Fri 12/4 05:00 ET)",
-      "pause": "E 85.24 > 82.89 -> no PAUSE",
-      "s3f": "leg on (+0.022%, checked Mon 11/23); next check Mon 11/30"
-    },
-    "entry": {
-      "night": 51,
-      "trend": {
-        "t": "12:50:00",
-        "QQQ": 645.98,
-        "flip": 683.853,
-        "dist_pct": -5.54,
-        "state": "DOWN",
-        "f": 0.25,
-        "NVDA": 148.85,
-        "SMH": 432.045
-      },
-      "target": 21.31,
-      "q125201": {
-        "bid": 13.45,
-        "ask": 13.46,
-        "last": 13.455,
-        "NVDA": "148.81/148.82",
-        "QQQ": "646.15/646.18"
-      },
-      "core": {
-        "order_id": "6b09c34a-0c51-4752-8344-90b8a88e48d9",
-        "limit": 13.49,
-        "fill": 13.465,
-        "t": "12:52:11.05",
-        "vs_ask_c": 0.5
-      },
-      "topup": {
-        "order_id": "6b09c356-7c28-4501-b3ac-43e77a13a97d",
-        "dollars": 7.84,
-        "qty": 0.581813,
-        "fill": 13.4751,
-        "t": "12:52:22.99"
-      },
-      "qty": 1.581813,
-      "cost": 21.305,
-      "avg": 13.4687,
-      "pct_of_E": 25.0,
-      "cash_after": 63.93,
-      "note": "half-day entry (close 13:00 ET); weekend hold to Mon 11/30 09:31:05"
-    },
-    "eod": {
-      "t": "13:01 ET (half day, close 13:00)",
-      "E_close_mark": 85.7,
-      "E_broker_1301": 85.65,
-      "cash": 63.93,
       "NVDL_qty": 1.581813,
-      "last_regular": {
-        "NVDL": 13.76,
-        "NVDA": 150.62,
-        "QQQ": 650.76,
-        "SMH": 439.67
-      },
-      "day_chg_pct": {
-        "NVDL": 1.4,
-        "NVDA": 0.88,
-        "QQQ": 2.65,
-        "SMH": 4.07
-      },
-      "unrealized_N51": 0.46,
-      "usage_1301": {
-        "requests": 65,
-        "cache_read_M": 14.68,
-        "cache_write_M": 1.69,
-        "weighted_M": 39.9,
-        "frac_read": 0.294,
-        "frac_weighted": 0.529,
-        "context_now_k": 196
-      },
-      "reports": [
-        "report/DAY-20261127.md",
-        "report/WEEK-T3X-12.md"
-      ]
-    }
+      "available": 1.581813,
+      "open_orders": 0,
+      "cash": 63.93,
+      "total": 84.63,
+      "note": "night 51 has no dead-man order (s15(g)); zero open orders is the expected state"
+    },
+    "s3f": "+0.364% (computed at the 11/28 lab) -> overnight leg on",
+    "usage_0746": {
+      "requests": 115,
+      "cache_read_M": 28.54,
+      "weighted_M": 69.5,
+      "frac_read": 0.571,
+      "frac_weighted": 0.921,
+      "context_now_k": 413
+    },
+    "plan": "Mon 11/30. 07:45 analyst: trend.py add 2026-11-27 with the official 11/27 closes (get_equity_quotes close fields; last regular trades were QQQ 650.76, NVDA 150.62, SMH 439.67); s3(f) already computed at the lab: +0.364% -> leg on (campaign.edge_decay_checks[-1]); broker check. Night 51 has NO dead-man order (s15(g)). EXIT night 51 at 09:31:05 exactly as before: quote NVDL -> exit_ovn.py 51 20261130 NVDL:1:BID -> SELL 1 by limit -> verify filled -> exit_frac.py 51 20261130 NVDL 0.581813 (quantity = shares_available_for_sells) -> market sell -> verify flat; records T3X-N51 (qty 1.581813, entry avg 13.4687, cost 21.305). Late wake: sell at once. 15:36 pre-entry: s15(a) NORMAL mode: get_session rate_limit_info.status must be exactly 'allowed' (or the reset condition); run usage.py and record it (it gates nothing in normal mode). 15:50 trend, 15:52 entry night 52. THEN STAY IN THE TURN: bridge to 16:01:00 -> s15(b): positions + open orders (Q = shares_available_for_sells = quantity, no open order) -> deadman.py 52 20261130 NVDL Q -> FIRST LIVE USE: review_equity_order (sell, market, Q, gfd, regular_hours) -> place_equity_order with the tool's ref_id -> read back (open state, cumulative_quantity 0, shares_available_for_sells fell by Q) -> record state.positions[0].deadman and ops.deadman.last = full, first_live_use_done true. Fraction refused -> whole shares only with --again (last whole-only). Nothing queued -> last none, mode strict, alert the owner with the exact order. Any fill before the next open -> stop (s15(f)). Then EOD records. Tue 12/1: 07:45 read the order by id (s15(c)1) and set a local timer for 09:24:30; at 09:26:00 or later (status allowed, broker answering) cancel it; confirmed by 09:29:30 = state cancelled and shares available = quantity; then the normal 09:31:05 exit. No cancel after 09:28:30; if not confirmed, place nothing before the open and follow s15(c)3."
   },
   "schedule": {
     "t2x-analyst": "trig_0179RCFwe8dJe1xYhbf4fNhb",
@@ -2088,7 +1947,8 @@
     "compaction_plan": {
       "status": "DONE Fri 11/27 08:04 ET: context 109k (was 777k at the peak). Three passes were needed; passes 1 and 2 each kept their big filler round verbatim. Measured rule: the harness compacts when (token total of the last API request) + a padded estimate of the NEW tool results reaches 784k; the pad is about 2.0x a chars/4 estimate (about 2.2k trigger tokens per filler line whose real cost is about 1.24k), and the LAST round of tool calls is kept verbatim. Pass 3 used shrinking rounds (140, 40, 40, 20, 12, 8, 8 lines); the tripping round was 8 lines. Cost of the whole exercise: 17 requests, about 7.1M cache-read and 1.5M cache-write tokens (weighted measure 0.035 -> 0.388 of the old lockout level; read-only measure 0.142). Benefit: about 300k fewer cache-read tokens on every later request. Filler files deleted. NEVER read filler again; avoid forced compactions; if one is ever needed, size each round so last_usage + 2.2k x new_lines < 784k and finish with rounds of 8 lines or fewer.",
       "threshold_tokens": 784000,
-      "started": "2026-11-27 07:50 ET"
+      "started": "2026-11-27 07:50 ET",
+      "next": "Context 413k on Mon 11/30 07:46 (grows about 100k a trading day; auto-compaction at 784k, likely Wed or Thu). It must not trip between 09:20 and 09:35 or between 15:45 and 16:05. Check context_now_k at each 07:45 wake: if it is above 700k, trip it deliberately before 09:00 with small filler rounds (8 lines or fewer each, usage check between rounds; see status above), never with one big read."
     },
     "outage2": {
       "window": "Mon 2026-11-16 13:36 ET (first refused request 18:36:09Z; last good one 18:10:17Z) to Fri 2026-11-20 07:46 ET: 3 days 18 hours",
