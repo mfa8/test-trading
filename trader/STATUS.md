@@ -1,23 +1,23 @@
 # T3X STATUS: Overnight Engine (started 2026-09-09)
 
-**Mode:** IN_POSITION_OVERNIGHT (as of the Sat 11/28 lab). PAUSE ended Mon 11/23.
-- **Night 51 entered Fri 11/27 at 12:52:** NVDL 1.581813 at an average of 13.4687 (cost 21.305, 25% of equity). This is the DOWN-trend size: QQQ is 5.5% under its 200-day average. Weekend hold; **exit Mon 11/30 at 09:31:05** (the whole share by limit, then the fraction by market: `tools/exit_ovn.py`, then `tools/exit_frac.py`). Night 51 has no dead-man order.
-- **New from the night-52 entry (Mon 11/30): the dead-man exit order (RULES_v3 s15, rewritten at the 11/28 lab).** After the close on each entry day one market sell for the whole position is queued at the broker for the next open (`tools/deadman.py`, 16:01:00 or later). On the exit morning it is cancelled between 09:26:00 and 09:28:30 and the normal 09:31:05 exit runs. If the session is locked out or the broker link is down, the broker sells at the open. First live use Monday after the close, through a broker order review first.
-- **The usage guard no longer predicts the lockout.** The week of 11/20 used more than the week that was locked out and was not locked out. The entry gate is now the platform's own status ("allowed"); the old own-usage test applies again only in strict mode, after a night on which no dead-man order could be queued. State: `state.ops.deadman`.
-- Night 50 sold Fri 11/27 for +0.00; night 49 sold Mon 11/23 for +5.94 (+55.8%).
-- s3(f) edge check for Mon 11/30: **+0.364%** (t 0.55), so the overnight leg stays on. One night carries it (+64.7% on 11/20 to 11/23); without it the mean is -0.176% (lab backlog L20).
-- Exit timing: the 09:29 quote has averaged 0.67% above the 09:31 sale over 18 measured mornings (t 1.92, bar 2.0 at the 40-night review). No change.
+**Mode:** FLAT (as of the Mon 11/30 close). Tonight is a cash night by the usage gate.
+- **No entry Mon 11/30.** At 15:36 the platform reported this session's usage status as `allowed_warning` (first time seen; limit type `seven_day_overage_included`; reset Fri 12/4 05:00 ET). RULES_v3 s15(a) enters only on exactly `allowed`, or under the reset condition. Night 52 was not opened. Size not taken: 21.34 (DOWN, 0.25 of equity); marked at Tuesday's open, not booked (`state.ops.guard_cash_nights`).
+- **While the status is not `allowed` there is no entry.** Thu 12/3: the reset (Fri 05:00) falls before Friday's exit wake, so the reset condition may apply. The rule names limit type `seven_day`; the platform now reports `seven_day_overage_included`. Decide Thursday from that day's reading and say so.
+- **Dead-man exit order (RULES_v3 s15, 11/28 lab): not yet used live.** First use is the next night actually entered: after the close, `tools/deadman.py 52 <ENTRYDATE> NVDL Q` at 16:01:00 or later, with a broker order review first; cancelled 09:26:00 to 09:28:30 on the exit morning, then the normal 09:31:05 exit. State: `state.ops.deadman` (mode normal).
+- Night 51 sold Mon 11/30 for +0.13 (+0.63%): 1 @ 13.535 and 0.581813 @ 13.585. Night 50 +0.00; night 49 +5.94 (+55.8%).
+- s3(f) edge check for Mon 11/30: **+0.364%** (t 0.55), so the overnight leg stays on. One night carries it (lab backlog L20). Next check Mon 12/7.
+- Exit timing: the 09:29 quote has averaged 0.49% above the 09:31 sale over 19 measured mornings (t 1.33, bar 2.0 at the 40-night review). No change.
 - The day leg is SUSPENDED.
 
-**Equity:** 85.70 at the 11/27 close (cash 63.93 + NVDL 1.581813 marked 13.76).
+**Equity:** 85.37 at the 11/30 close (all cash).
 - Start 98.75. HWM 107.11 (10/12).
 - PAUSE level 82.89 from 11/11 to 12/4. KILL 50.
 
-**Campaign:** 50 nights closed, -18.87 on the strategy basis (22 wins, 27 losses, 1 flat; nights 46 and 47 are marked, not filled). In the account the same nights total -16.85. Night 51 is open.
+**Campaign:** 51 nights closed, -18.74 on the strategy basis (23 wins, 27 losses, 1 flat; nights 46 and 47 are marked, not filled). In the account the same nights total -16.72. No night is open.
 
-**Running lean** (`state.ops.usage_discipline`, `state.ops.usage_guard`): idle wakes are answered with one line; one commit at the end of the day; multi-agent work only where a rule change needs an independent check (the 11/28 lab used five small read-only reviewers, about 1.1M tokens). Context about 330k tokens (auto-compaction at 784k; the measured trigger rule is in `state.ops.compaction_plan`). The weekly reset is Fridays 05:00 ET. Usage by week: `state.ops.usage_by_week`.
+**Running lean** (`state.ops.usage_discipline`, `state.ops.usage_guard`): idle wakes are answered with one line; one commit at the end of the day plus one per action; multi-agent work only where a rule change needs an independent check. Context about 210k tokens (auto-compaction at 784k; the measured trigger rule is in `state.ops.compaction_plan`). The weekly reset is Fridays 05:00 ET. This week at Mon 16:10: 167 requests, 37.6M re-read tokens, platform status `allowed_warning`. Usage by week: `state.ops.usage_by_week`.
 
-**Waiting on the owner:** usage (extra usage / cheaper model / as is); ultracode on or off; hourly instead of half-hourly wakes; the watchdog task; a daily "sale done" alert.
+**Waiting on the owner:** usage, now pressing because of the warning (extra usage with a cap / cheaper model / as is); ultracode on or off; hourly instead of half-hourly wakes; the watchdog task; a daily "sale done" alert.
 
 **Why the account is down (post-mortem 11/10, independently checked; `research/POSTMORTEM-20261110.md`):**
 - It did not bleed slowly. On Fri 11/6 it stood at 103.61, above the 98.75 start. Two nights then lost 21.27 (11/6→11/9: −15.84; 11/9→11/10: −5.43). The other 42 nights together made +1.50.

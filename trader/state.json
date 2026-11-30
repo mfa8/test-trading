@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-30T20:50:17Z",
-    "loop_note": "15:50 ET trend read (cash night, shadow only): QQQ 659.99 vs flip 684.106 (-3.53%) -> DOWN f 0.25; NVDA 152.02 (+1.0%), SMH 450.48, NVDL 13.95 x 14.01. Size NOT",
+    "last_heartbeat_utc": "2026-11-30T21:10:51Z",
+    "loop_note": "EOD 11/30 16:10 ET: flat, broker total 85.37 cash, 0 open orders. Last regular trades QQQ 658.00 NVDA 152.45 SMH 448.41 NVDL 14.09. Cash night (s15(a): status a",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1304,7 +1304,7 @@
   "account": {
     "equity": 85.37,
     "cash": 85.37,
-    "asof": "09:31 ET 2026-11-30 (all cash after the night-51 exit; broker total 85.37)"
+    "asof": "16:10 ET 2026-11-30 (all cash; broker total 85.37; no open orders)"
   },
   "ranking": {
     "SUPERSEDED": "The September 30-night ranking (picks METU, AAPU) is retired: since v1.6 (2026-10-14) the engine holds NVDA-2x only, and since v1.8 (2026-11-10) NVDL only. Weekly rank tables are information only: research/rank_*.json. Size comes from campaign.sizing and campaign.pause.",
@@ -1318,7 +1318,7 @@
     "half_day": false,
     "exit_done": true,
     "entry_done": false,
-    "eod_done": false,
+    "eod_done": true,
     "official_closes_20261127": {
       "QQQ": 650.99,
       "NVDA": 150.49,
@@ -1448,6 +1448,28 @@
       "status": "allowed_warning",
       "rateLimitType": "seven_day_overage_included",
       "note": "second read, unchanged: no entry"
+    },
+    "eod": {
+      "t": "16:10 ET",
+      "E_broker": 85.37,
+      "cash": 85.37,
+      "positions": "none",
+      "open_orders": 0,
+      "last_regular_trades": {
+        "QQQ": 658.0,
+        "NVDA": 152.45,
+        "SMH": 448.41,
+        "NVDL": 14.09,
+        "note": "official closes are added at the 07:45 wake"
+      },
+      "usage_1610": {
+        "requests": 167,
+        "cache_read_M": 37.59,
+        "weighted_M": 82.0,
+        "frac_read": 0.752
+      },
+      "status": "allowed_warning (15:36 and 15:49 reads)",
+      "night": "cash (usage gate s15(a)); no dead-man order (nothing held)"
     }
   },
   "schedule": {
