@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-30T20:37:48Z",
-    "loop_note": "PRE-ENTRY 15:36 ET: get_session rate_limit_info = status allowed_warning, type seven_day_overage_included, resetsAt Fri 12/4 05:00 ET, isUsingOverage false (fir",
+    "last_heartbeat_utc": "2026-11-30T20:50:17Z",
+    "loop_note": "15:50 ET trend read (cash night, shadow only): QQQ 659.99 vs flip 684.106 (-3.53%) -> DOWN f 0.25; NVDA 152.02 (+1.0%), SMH 450.48, NVDL 13.95 x 14.01. Size NOT",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1431,6 +1431,23 @@
       "night_not_opened": 52,
       "reason": "usage gate s15(a): platform status allowed_warning",
       "shadow": "15:50 trend read and 15:52 quote recorded for the size not taken; realized at Tue's open"
+    },
+    "trend_1550": {
+      "QQQ": 659.99,
+      "flip": 684.106,
+      "dist_pct": -3.53,
+      "state": "DOWN",
+      "f": 0.25,
+      "NVDA": 152.02,
+      "SMH": 450.48,
+      "NVDL_bid": 13.95,
+      "NVDL_ask": 14.01,
+      "NVDL_last": 14.02
+    },
+    "status_1549": {
+      "status": "allowed_warning",
+      "rateLimitType": "seven_day_overage_included",
+      "note": "second read, unchanged: no entry"
     }
   },
   "schedule": {
@@ -2111,8 +2128,14 @@
           "frac_weighted": 1.047,
           "context_now_k": 182
         },
-        "size_not_taken": "pending 15:50 trend read",
-        "realized": "pending Tue 12/1 open"
+        "size_not_taken": "DOWN f 0.25 x 85.37 = 21.34 (1 share at about 14.01 + 7.30 top-up)",
+        "realized": "pending Tue 12/1 open",
+        "NVDL_1550": {
+          "bid": 13.95,
+          "ask": 14.01,
+          "last": 14.02
+        },
+        "NVDA_1550_chg_vs_pc_pct": 1.02
       }
     ],
     "usage_calibration_note": {
