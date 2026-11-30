@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-11-30T12:46:50Z",
-    "loop_note": "ANALYST Mon 11/30 07:46 ET: official 11/27 closes added (QQQ 650.99, NVDA 150.49, SMH 440.06; NVDL 13.80). Premarket NVDL 13.08/13.09 (-5.2% vs close, -2.9% vs ",
+    "last_heartbeat_utc": "2026-11-30T14:32:12Z",
+    "loop_note": "EXIT N51: sold NVDL 1 @ 13.535 (limit 13.43, 09:31:15.78 ET) + 0.581813 @ 13.585 (market, 09:31:27.73 ET); proceeds 21.4389 vs cost 21.305 = +0.13 (+0.63%); fla",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
