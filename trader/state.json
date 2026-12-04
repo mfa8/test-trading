@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-04T21:03:31Z",
-    "loop_note": "DEAD-MAN ORDER QUEUED (first live use, s15(b)): 16:01:12 deadman.py 52 20261204 NVDL 1.851643; review_equity_order clean (order_checks {}, no approval needed); ",
+    "last_heartbeat_utc": "2026-12-04T21:08:03Z",
+    "loop_note": "Memory shrink finished after the close; context now small. Night 52 unchanged: NVDL 1.851643 held, resting sell order 6b132a1f queued for Mon 12/7 open. Result ",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -2146,7 +2146,25 @@
       "threshold_tokens": 784000,
       "started": "2026-11-27 07:50 ET",
       "next": "Context 413k on Mon 11/30 07:46 (grows about 100k a trading day; auto-compaction at 784k, likely Wed or Thu). It must not trip between 09:20 and 09:35 or between 15:45 and 16:05. Check context_now_k at each 07:45 wake: if it is above 700k, trip it deliberately before 09:00 with small filler rounds (8 lines or fewer each, usage check between rounds; see status above), never with one big read.",
-      "status_20261204": "Context reached 431k at 15:36 (228k at 07:45): the lockout restart storm delivered one message of about 100k tokens, and each wake adds about 3k. Today cost 54 requests and 22.2M re-read tokens. Each request re-reads the whole context, and the first request after an idle gap of over an hour rewrites the cache (about 12.5x the read price per token). FORCED COMPACTION tonight after the EOD commit, outside trading windows, with shrinking filler rounds (Read of prose filler files in the scratchpad; last round at most 10k tokens). Lab item: make this a Friday-evening routine while the wake cadence stays half-hourly."
+      "status_20261204": "Context reached 431k at 15:36 (228k at 07:45): the lockout restart storm delivered one message of about 100k tokens, and each wake adds about 3k. Today cost 54 requests and 22.2M re-read tokens. Each request re-reads the whole context, and the first request after an idle gap of over an hour rewrites the cache (about 12.5x the read price per token). FORCED COMPACTION tonight after the EOD commit, outside trading windows, with shrinking filler rounds (Read of prose filler files in the scratchpad; last round at most 10k tokens). Lab item: make this a Friday-evening routine while the wake cadence stays half-hourly.",
+      "result_20261204": {
+        "done_at": "2026-12-04 16:08:03 ET",
+        "threshold_tokens": 784000,
+        "context_before_k": [
+          491,
+          573,
+          657,
+          700,
+          721,
+          742,
+          763,
+          775
+        ],
+        "rounds": "4x70k-char files, 4x70k, 2x70k, 1x70k, 1x70k, 1x70k, 1x40k (no trip), 1x24k (tripped)",
+        "filler_real_tokens": "70k chars ~20.7k tokens; 40k ~11.7k; 24k ~7k",
+        "context_after_k": 105,
+        "lesson": "Shrink after the EOD commit with step sizes that fall as the threshold nears, so the last round kept verbatim is small. Cost about 8 requests reading 0.5-0.78M tokens each. Candidate routine for Friday evenings (lab item, not a rule yet)."
+      }
     },
     "outage2": {
       "window": "Mon 2026-11-16 13:36 ET (first refused request 18:36:09Z; last good one 18:10:17Z) to Fri 2026-11-20 07:46 ET: 3 days 18 hours",
