@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-04T21:08:03Z",
-    "loop_note": "Memory shrink finished after the close; context now small. Night 52 unchanged: NVDL 1.851643 held, resting sell order 6b132a1f queued for Mon 12/7 open. Result ",
+    "last_heartbeat_utc": "2026-12-05T19:33:03Z",
+    "loop_note": "Lab 12/5 (no orders): week 13 measured; s3(f) for 12/7 +0.160% (t 0.23) -> leg on; dead-man order still queued Sat 14:26 ET; usage by day measured (Fri 46.1M at",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -852,6 +852,18 @@
         "result": "POSITIVE -> overnight leg stays on",
         "caveat": "one night carries it: without 11/20->11/23 (+64.67%) the window mean is -0.176%; the plain mean is the rule as written (lab backlog L20)",
         "method": "overnight_thru_20261120.csv extended with 4 nights (11/20->23 +64.666, 11/23->24 -7.365, 11/24->25 -14.596, 11/25->27 +3.169) from RH day bars (adjustment none, read 11/27; 11/27 opens from the first one-minute bar) -> overnight_thru_20261127.csv; research/lab/20261128/s_cycle.py reproduces the 11/21 value (+0.022)"
+      },
+      {
+        "for_week_of": "2026-12-07",
+        "computed": "2026-12-05 14:33 ET (lab)",
+        "window_first_night": "2026-06-11",
+        "window_last_night": "2026-12-03",
+        "value_pct_clean": 0.16,
+        "sd_pct": 7.475,
+        "t": 0.23,
+        "result": "POSITIVE -> overnight leg stays on",
+        "caveat": "without the +64.67% night (11/20->11/23) the mean is -0.382%; median +0.58%, 5%-trimmed mean +0.069% (both positive); last 20 nights -0.71% with that night, about -4.2% without",
+        "method": "overnight_thru_20261127.csv + 5 nights (11/27->30 -4.565, 11/30->12/1 +6.219, 12/1->2 -4.497, 12/2->3 -7.495, 12/3->4 -14.026; RH day bars, adjustment none, read 12/5) -> overnight_thru_20261204.csv; the 11/25->27 row restated with the official opens (+3.169 -> +3.242); research/lab/20261205/s_cycle.py reproduces last week's +0.364"
       }
     ],
     "rank_20261019": {
@@ -1221,23 +1233,11 @@
       "candidate": "L12 earnings blackout (test only; 11/17 stays in cash)",
       "archive": "trader/research/lab/",
       "last_cycle": {
-        "date": "2026-11-28",
-        "measured": "week 12 (N49 +55.81%, N50 +0.01%); usage by week; L3 n3 (13bp vs mid); L7 n18 +66.7bp t 1.92 (not met); s3(f) for 11/30 +0.364% t 0.55 (one night carries it)",
-        "hypothesis": "L19 usage guard = platform status gate + dead-man exit order",
-        "result": "all five pre-registered criteria met; two read-only review rounds (5 reviewers), no high-severity defect; 41 medium/low findings fixed or logged (L21)",
-        "decision": "ADOPTED as RULES_v3 s15, in force from the night-52 entry (Mon 11/30)",
-        "rule_change_this_week": "s15 (ops safeguard); no strategy rule changed",
-        "new_backlog": [
-          "L20 s3(f) robustness",
-          "L21 dead-man follow-ups"
-        ],
-        "files": [
-          "LAB.md",
-          "RULES_v3.md",
-          "tools/deadman.py",
-          "tools/README.md",
-          "research/lab/20261128/"
-        ]
+        "date": "2026-12-05",
+        "measured": "week 13 (N51 +0.63% vs official close->open -4.57%; 4 cash nights, -4.22 not taken, luck); s3(f) for 12/7 +0.160% t 0.23 (on); L3 n5; L7 n19 +49bp t 1.33; dead-man order still queued Sat 14:26; usage by day (research/lab/20261205/s_usage.py)",
+        "hypothesis": "none tested on history; L22 usage routine (ops) pre-registered and adopted; L23 (entry on allowed_warning) pre-registered only",
+        "decision": "no strategy rule changed",
+        "rule_change_this_week": "none"
       }
     },
     "pause": {
@@ -1396,8 +1396,16 @@
           {
             "t": "16:01:27 ET",
             "state": "queued (open-orders list)"
+          },
+          {
+            "t": "2026-12-05 14:26 ET (Sat, lab read)",
+            "state": "queued",
+            "cumulative": "0",
+            "held_for_sells": "1.851643",
+            "available": "0"
           }
-        ]
+        ],
+        "ref_id_note": "The broker shows ref_id 01a242dc-89c6-7acb-af91-6fafd4049cb9 for this order, not the one sent (f91d7336-...). Never rely on the ref_id alone for a retry: read the open orders first (s15(b)3). At the next entry compare the tool's ref_id with the order's (L21)."
       }
     }
   ],
@@ -1450,7 +1458,7 @@
       "requests": 1,
       "context_k": 228
     },
-    "plan": "Mon 12/7 (night 52 exit day; PAUSE level 70.22). 07:45: get_session status; get_equity_orders(order_id 6b132a1f-6e29-41d5-9f15-66688034f554): still open (queued/confirmed) -> queue verified, record the state in positions[0].deadman.reads, mode stays normal. Gone with the shares still held -> ops.deadman.queue_fail_dates += date, mode strict, tell the owner, re-place before 09:20 with deadman.py 52 20261204 NVDL Q --again (whole shares only if the vanished order was fractional; not if the owner cancelled it). Add official 12/4 closes (trend.py add 2026-12-04 QQQ= NVDA= SMH=). Start a local timer for 09:24:30. 09:26:00 to 09:28:30, only if status is 'allowed' and the broker answers: cancel_equity_order(order_id). CONFIRMED by 09:29:30 = order state cancelled AND shares_available_for_sells = 1.851643. Then 09:29 shadow quote (NVDL, NVDA, QQQ) and the 09:31:05 exit: quote -> exit_ovn.py 52 20261207 NVDL:1:BID -> SELL 1 limit -> verify filled (60 s -> --reprice; 60 s -> market) -> exit_frac.py 52 20261207 NVDL 0.851643 -> market sell -> verify flat. Cancel not confirmed: place nothing before the open and send no further cancel before it; from 09:30:00 read orders + positions every 15 s to 09:33:00; if the dead-man order filled, that is the exit (exit_kind ovn-dm; filled_session_up_dates += date; tell the owner); if still open at 09:33:00 cancel, confirm (no open order, shares available = held), then s5 at once. Records T3X-N52: qty 1.851643, entry avg 11.5236, cost 21.3375, entry order 6b1327f9-8c4e-4a24-b0bb-c5685057cb2c, top-up 6b132804-620a-404a-adbb-39964cc90aca. s3(f) Monday check is computed at the Sat 12/5 lab (or Mon 07:45 if the lab did not run): extend research/edge_decay/overnight_thru_20261127.csv with close->open 11/27->11/30 -4.57, 11/30->12/1 +6.22, 12/1->12/2 -4.50, 12/2->12/3 -7.49, 12/3->12/4 -14.03; mean <= 0 -> cash for the week. 15:36 pre-entry (s15(a) NORMAL), 15:50 trend, 15:52 entry night 53, 16:01 dead-man order (deadman.py 53 20261207 NVDL Q; no review needed after the first live use), EOD.",
+    "plan": "Mon 12/7 (night 52 exit day; PAUSE level 70.22). 07:45: get_session status; get_equity_orders(order_id 6b132a1f-6e29-41d5-9f15-66688034f554): still open (queued/confirmed) -> queue verified, record the state in positions[0].deadman.reads, mode stays normal. Gone with the shares still held -> ops.deadman.queue_fail_dates += date, mode strict, tell the owner, re-place before 09:20 with deadman.py 52 20261204 NVDL Q --again (whole shares only if the vanished order was fractional; not if the owner cancelled it). Add official 12/4 closes (trend.py add 2026-12-04 QQQ= NVDA= SMH=). Start a local timer for 09:24:30. 09:26:00 to 09:28:30, only if status is 'allowed' and the broker answers: cancel_equity_order(order_id). CONFIRMED by 09:29:30 = order state cancelled AND shares_available_for_sells = 1.851643. Then 09:29 shadow quote (NVDL, NVDA, QQQ) and the 09:31:05 exit: quote -> exit_ovn.py 52 20261207 NVDL:1:BID -> SELL 1 limit -> verify filled (60 s -> --reprice; 60 s -> market) -> exit_frac.py 52 20261207 NVDL 0.851643 -> market sell -> verify flat. Cancel not confirmed: place nothing before the open and send no further cancel before it; from 09:30:00 read orders + positions every 15 s to 09:33:00; if the dead-man order filled, that is the exit (exit_kind ovn-dm; filled_session_up_dates += date; tell the owner); if still open at 09:33:00 cancel, confirm (no open order, shares available = held), then s5 at once. Records T3X-N52: qty 1.851643, entry avg 11.5236, cost 21.3375, entry order 6b1327f9-8c4e-4a24-b0bb-c5685057cb2c, top-up 6b132804-620a-404a-adbb-39964cc90aca. s3(f) Monday check is computed at the Sat 12/5 lab (or Mon 07:45 if the lab did not run): extend research/edge_decay/overnight_thru_20261127.csv with close->open 11/27->11/30 -4.57, 11/30->12/1 +6.22, 12/1->12/2 -4.50, 12/2->12/3 -7.49, 12/3->12/4 -14.03; mean <= 0 -> cash for the week. 15:36 pre-entry (s15(a) NORMAL), 15:50 trend, 15:52 entry night 53, 16:01 dead-man order (deadman.py 53 20261207 NVDL Q; no review needed after the first live use), EOD. LAB ADDENDUM (2026-12-05 14:33 ET): s3(f) for the week of 12/7 = +0.160% (t 0.23) -> overnight leg ON. The dead-man order was still queued on Sat 12/5 14:26 ET. At the 07:45 wake also start a local keep-warm timer for 08:40 ET (L22) besides the 09:24:30 timer; reply to it in one line. Official 12/4 day-bar closes for the cross-check: QQQ 654.41, NVDA 138.81, SMH 440.79, NVDL 11.58 (add with trend.py after reading the quote's prior close).",
     "pre_entry": {
       "t": "15:36 ET",
       "rate_limit_info": {
@@ -2346,6 +2354,15 @@
         "weighted_M": 83.0,
         "note": "167 / 37.59 / 82.0 at Mon 16:10 ET plus about 3 requests",
         "lockout": "between Mon 11/30 16:11 ET and Tue 12/1 07:45 ET, to Fri 12/4 05:00 ET"
+      },
+      {
+        "week_start": "2026-12-04",
+        "partial_asof": "2026-12-05 14:33 ET",
+        "requests": 95,
+        "read_M": 32.0,
+        "weighted_M": 56.0,
+        "note": "approximate at the end of the Sat lab; Friday alone 69 requests / 29.4M / 46.1M at a 440k memory (post-lockout restart messages) including a forced shrink of about 10M",
+        "lockout": null
       }
     ],
     "lockouts": [
@@ -2365,7 +2382,24 @@
         "orders_during": 0,
         "note": "the session made no request while the limit was reached, so other usage on the account reached it; the platform warning preceded the lockout by 1 to 16 hours"
       }
-    ]
+    ],
+    "usage_routine": {
+      "id": "L22",
+      "adopted": "2026-12-05 14:33 ET",
+      "steps": [
+        "07:45 wake: start a local timer for 08:40 ET (keep the cache warm for the 09:26 request); skip it once if context_now_k >= 420 to see whether the platform shrinks the memory for free",
+        "after the EOD commit: if context_now_k >= 400, stepwise forced shrink (step sizes falling near 784k); never inside 09:20-09:35 or 15:45-16:05",
+        "short replies and reports; never print whole files or rule sections"
+      ],
+      "criteria": "judged at the 12/12 and 12/19 labs: no >50k-token write at 09:26 on timer days; Mon-Thu weighted total <= 80M; no order step delayed",
+      "facts": {
+        "idle_wake": "2 requests, +3k tokens",
+        "cold_start": "(memory - 62k) x 12.5; at 07:45 and 09:26",
+        "shrink_cost_from_491k": "about 10M weighted, payback about 30 requests",
+        "free_platform_shrink": "once: Mon 11/30 09:26:24 ET, 422k -> 24k in 40 ms after a 99-minute gap (precomputed); not on 12/4 at 390k"
+      },
+      "projection_20261205": "week so far 49M (Fri 46M); Mon-Thu about +80M with the routine, +130M without; lockouts seen at 75M and 83M, one clean week at 125M -> another lockout is likely; the number of wakes is the owner's setting"
+    }
   },
   "human_directives": [
     {

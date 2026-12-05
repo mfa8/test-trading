@@ -1,6 +1,8 @@
 # T3X STATUS: Overnight Engine (started 2026-09-09)
 
 **Mode:** IN_POSITION_OVERNIGHT (as of the Fri 12/4 close).
+
+**Lab Sat 12/5:** no rule changed. Monday's check (s3(f)) is +0.160% a night over the last 120 nights, so the overnight trade stays on next week, at the reduced size while QQQ is under its 200-day line. The resting NVDL sell order was still queued on Saturday afternoon. Usage: the week has already used 49M of weighted tokens (46M on Friday); another lockout this week is likely unless the wake cadence, the model or the allowance changes (owner's decision).
 - **Night 52 entered Fri 12/4 at 15:52:** NVDL 1.851643 at an average of 11.5236 (cost 21.3375, 25% of equity). DOWN-trend size: QQQ is 4.4% under its 200-day average. Weekend hold; **exit Mon 12/7 at 09:31:05**.
 - **A resting sell order is queued at the broker (first live use of RULES_v3 s15):** SELL 1.851643 NVDL at market, order `6b132a1f-6e29-41d5-9f15-66688034f554`, placed 16:01:19 Fri. Monday: read it at 07:45, cancel it between 09:26:00 and 09:28:30, confirm, then the normal exit (`tools/exit_ovn.py 52 20261207 NVDL:1:BID`, then `tools/exit_frac.py 52 20261207 NVDL 0.851643`). If the cancel is not confirmed, place nothing before the open and follow s15(c)3. If the session is locked out, the broker sells at the open. Full steps: `state.today.plan`.
 - **Usage lockout Mon 11/30 evening to Fri 12/4 05:00 ET.** The account was in cash throughout (the entry gate refused Monday's entry on the platform's warning). Three nights missed; record in `state.ops.lockouts` and `state.ops.guard_cash_nights`.
