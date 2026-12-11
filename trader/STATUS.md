@@ -1,16 +1,16 @@
 # T3X STATUS: Overnight Engine (started 2026-09-09)
 
-**Mode:** FLAT (as of Fri 12/11 07:55 ET). Account value $82.75, all cash. No open orders.
+**Mode:** IN POSITION OVERNIGHT (as of Fri 12/11 16:03 ET). Account value $82.65: 2 NVDL bought at $9.73 (night 53, marked $9.68) and $63.29 cash. One open order: a market sell for both shares, queued for Monday's open as the safety exit.
 
-**What happened this week (12/7–12/11):** the session was locked out by the usage limit from before Monday 07:45 ET until Friday 05:00 ET (68 wakes missed). The safety sell order placed Friday 12/4 after the close did its job: it stayed queued over the weekend and sold all 1.851643 NVDL at Monday's open (09:30:01 ET, average $10.1142). Night 52 lost $2.61 (−12.2%): NVIDIA gapped down 6.6% over the weekend. Without the order the shares would have sat unsold until Friday, when NVDL was near $9.41. The three later nights (Mon–Wed) were not traded; at the reduced size they would have summed to about −$0.63.
+**What happened this week (12/7-12/11):** the session was locked out by the usage limit from before Monday 07:45 ET until Friday 05:00 ET (68 wakes missed). The safety sell order placed Friday 12/4 sold all 1.851643 NVDL at Monday's open (average $10.1142). Night 52 lost $2.61 (-12.2%): NVIDIA gapped down 6.6% over the weekend. Four nights (Mon-Thu) were not traded; at the reduced size they would have summed to about -$0.74. On Friday the platform status was "allowed", so night 53 was entered at 15:52 ET at the reduced size.
 
-**Campaign so far:** 52 nights, 23 up / 28 down / 1 flat. Start $98.75, now $82.75.
+**Campaign so far:** 52 closed nights, 23 up / 28 down / 1 flat. Start $98.75, now $82.65.
 
-**Rules in force:** RULES_v3 (engine v1.8). One symbol (NVDL), bought 15:52 ET, sold 09:31:05 ET next session. Size 0.98 of the account when QQQ is above its 200-day line, 0.25 when below (now below: QQQ 632.60 against a line near 685). PAUSE level $68.56; KILL at $50. Usage guard (§15): enter only when the platform status is "allowed"; after every entry a market sell order is queued for the next open and cancelled at 09:26 if the session is alive.
+**Rules in force:** RULES_v3 (engine v1.8). One symbol (NVDL), bought 15:52 ET, sold 09:31:05 ET next session. Size 0.98 of the account when QQQ is above its 200-day line, 0.25 when below (now below: QQQ 640.39 against a line near 686). PAUSE level $68.56; KILL at $50. Usage guard (s15): enter only when the platform status is "allowed"; after every entry a market sell order is queued for the next open and cancelled at 09:26 if the session is alive.
 
-**Next:** Fri 12/11 15:36 pre-entry check, 15:52 entry of night 53 if the status is "allowed", 16:01 safety sell order; Sat 12/12 lab; Monday's on/off check is computed there.
+**Next:** Sat 12/12 lab (Monday's on/off check for the week of 12/14). Mon 12/14: cancel the safety order at 09:26 ET and sell at 09:31:05; if the session is locked out, the broker sells at the open.
 
-**Owner decisions still open:** (1) usage: this session reached the weekly limit after about 1.5 days of work this week (53M weighted tokens), so it will keep missing most of each week unless the wake cadence drops (reply "hourly"), a cheaper model is chosen, or extra usage is allowed with a cap; (2) Ultracode on or off; (3) a daily phone alert when the sale is done.
+**Owner decisions still open:** (1) usage: the session has been locked out for most of two weeks running, and it will keep missing most of each week unless the wake cadence drops (reply "hourly"), a cheaper model is chosen, or extra usage is allowed with a cap; (2) Ultracode on or off; (3) a daily phone alert when the sale is done.
 
 **Why the account is down (post-mortem 11/10, independently checked; `research/POSTMORTEM-20261110.md`):**
 - It did not bleed slowly. On Fri 11/6 it stood at 103.61, above the 98.75 start. Two nights then lost 21.27 (11/6→11/9: −15.84; 11/9→11/10: −5.43). The other 42 nights together made +1.50.
