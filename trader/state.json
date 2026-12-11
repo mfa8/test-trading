@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-11T12:50:05Z",
-    "loop_note": "Back from lockout (Mon 12/7 before 07:45 ET to Fri 12/11 05:00 ET; 68 wakes missed). N52: the dead-man order survived the weekend and sold 1.851643 NVDL at Mon ",
+    "last_heartbeat_utc": "2026-12-11T14:26:52Z",
+    "loop_note": "09:26 wake: no platform shrink (memory 454k, cold rewrite 4.9M weighted); L22 observation recorded; keep-warm timer becomes unconditional; forced stepwise shrin",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1506,7 +1506,8 @@
       "week_start": "Fri 12/11 05:00 ET",
       "context_k": "393 at the first request (the queued wake notices of the lockout are about 200k of it)"
     },
-    "plan": "Fri 12/11 (flat; back from the lockout of 12/7-12/11). No exit today. MEMORY (L22 experiment): no keep-warm timer this morning. At the 09:26 wake run usage.py: if context_now_k is small the platform shrank the memory for free (record it in ops.usage_routine); if it is still 400 or more, do the forced stepwise shrink at once (flat, nothing due before 15:36). Idle wakes: ReadNotifications + one line. 15:36 PRE-ENTRY: get_session -> rate_limit_info (s15(a) NORMAL mode: enter only if status is exactly 'allowed'; resetsAt 1797588000 = Fri 12/18 05:00 ET, so no reset override); usage.py; get_trade_approval_setting; positions + open orders + portfolio (expect flat, cash 82.75); read today's 14:30Z minute bar (NVDL, NVDA, QQQ opens) for f3_inputs 12/11 and the 12/10 cash-night outcome (NVDL close 9.41). s3(f) for this week = +0.160% -> leg ON; no NVDA earnings night; PAUSE level 68.56 vs E 82.75 -> no PAUSE. Not entering = cash, said in the journal and to the owner. 15:50 TREND: quotes QQQ/NVDA/SMH -> trend.py state QQQ= NVDA= SMH= --log (QQQ 632.60 at the 12/10 close against a line near 685 -> expect DOWN, f 0.25). 15:52 ENTRY night 53: NVDL quote -> entry_v18.py core 53 20261211 ASK LAST 82.75 down -> BUY limit (gfd, regular_hours, that ref_id) -> verify filled (15:55 cancel/re-price once to ask + 0.3%; 15:58 cancel) -> entry_v18.py topup 53 20261211 82.75 SPENT down -> dollar market buy if >= 2.00 -> verify. Waking after 15:57 -> skip the night. 16:01:00 or later DEAD-MAN: positions + open orders (Q = shares_available_for_sells = quantity, no open order) -> deadman.py 53 20261211 NVDL Q -> SELL market Q gfd regular_hours with that ref_id -> read back by id (open state, cumulative 0, available fell by Q) -> record in positions[0].deadman, ops.deadman.last = 'full'. EOD: equity.csv, DAY-20261211.md, WEEK-T3X-14.md, STATUS.md, commit; then the stepwise shrink if context_now_k >= 400. Sat 12/12 14:23 lab: s3(f) for the week of 12/14 (extend overnight_thru_20261204.csv with 12/4->12/7 -12.953, 12/7->12/8 -0.097, 12/8->12/9 +0.347, 12/9->12/10 -3.306, 12/10->12/11 from today's open); judge L22; lockout lessons (limit hit at 53M of own usage with nothing after Sat). Mon 12/14 if a position is held: 07:45 read the dead-man order by id (still open -> verified); local timer 09:24:30; cancel 09:26:00-09:28:30 only if status is 'allowed' and the broker answers; CONFIRMED by 09:29:30 = order cancelled AND shares_available_for_sells = quantity; then 09:29 shadow quote and the 09:31:05 exit (exit_ovn.py 53 20261214 NVDL:WHOLE:BID, then exit_frac.py 53 20261214 NVDL FRAC); otherwise s15(c)3 (place nothing before the open; read every 15 s from 09:30:00 to 09:33:00; a fill is the exit, exit_kind ovn-dm)."
+    "plan": "Fri 12/11 (flat; back from the lockout of 12/7-12/11). No exit today. MEMORY (L22 experiment): no keep-warm timer this morning. At the 09:26 wake run usage.py: if context_now_k is small the platform shrank the memory for free (record it in ops.usage_routine); if it is still 400 or more, do the forced stepwise shrink at once (flat, nothing due before 15:36). Idle wakes: ReadNotifications + one line. 15:36 PRE-ENTRY: get_session -> rate_limit_info (s15(a) NORMAL mode: enter only if status is exactly 'allowed'; resetsAt 1797588000 = Fri 12/18 05:00 ET, so no reset override); usage.py; get_trade_approval_setting; positions + open orders + portfolio (expect flat, cash 82.75); read today's 14:30Z minute bar (NVDL, NVDA, QQQ opens) for f3_inputs 12/11 and the 12/10 cash-night outcome (NVDL close 9.41). s3(f) for this week = +0.160% -> leg ON; no NVDA earnings night; PAUSE level 68.56 vs E 82.75 -> no PAUSE. Not entering = cash, said in the journal and to the owner. 15:50 TREND: quotes QQQ/NVDA/SMH -> trend.py state QQQ= NVDA= SMH= --log (QQQ 632.60 at the 12/10 close against a line near 685 -> expect DOWN, f 0.25). 15:52 ENTRY night 53: NVDL quote -> entry_v18.py core 53 20261211 ASK LAST 82.75 down -> BUY limit (gfd, regular_hours, that ref_id) -> verify filled (15:55 cancel/re-price once to ask + 0.3%; 15:58 cancel) -> entry_v18.py topup 53 20261211 82.75 SPENT down -> dollar market buy if >= 2.00 -> verify. Waking after 15:57 -> skip the night. 16:01:00 or later DEAD-MAN: positions + open orders (Q = shares_available_for_sells = quantity, no open order) -> deadman.py 53 20261211 NVDL Q -> SELL market Q gfd regular_hours with that ref_id -> read back by id (open state, cumulative 0, available fell by Q) -> record in positions[0].deadman, ops.deadman.last = 'full'. EOD: equity.csv, DAY-20261211.md, WEEK-T3X-14.md, STATUS.md, commit; then the stepwise shrink if context_now_k >= 400. Sat 12/12 14:23 lab: s3(f) for the week of 12/14 (extend overnight_thru_20261204.csv with 12/4->12/7 -12.953, 12/7->12/8 -0.097, 12/8->12/9 +0.347, 12/9->12/10 -3.306, 12/10->12/11 from today's open); judge L22; lockout lessons (limit hit at 53M of own usage with nothing after Sat). Mon 12/14 if a position is held: 07:45 read the dead-man order by id (still open -> verified); local timer 09:24:30; cancel 09:26:00-09:28:30 only if status is 'allowed' and the broker answers; CONFIRMED by 09:29:30 = order cancelled AND shares_available_for_sells = quantity; then 09:29 shadow quote and the 09:31:05 exit (exit_ovn.py 53 20261214 NVDL:WHOLE:BID, then exit_frac.py 53 20261214 NVDL FRAC); otherwise s15(c)3 (place nothing before the open; read every 15 s from 09:30:00 to 09:33:00; a fill is the exit, exit_kind ovn-dm).",
+    "shrink_0927": "forced stepwise shrink from 454k started 09:27 ET; after it: idle wakes are ReadNotifications + one line; next action 15:36 pre-entry per today.plan"
   },
   "schedule": {
     "t2x-analyst": "trig_0179RCFwe8dJe1xYhbf4fNhb",
@@ -2411,7 +2412,7 @@
       "id": "L22",
       "adopted": "2026-12-05 14:33 ET",
       "steps": [
-        "07:45 wake: start a local timer for 08:40 ET (keep the cache warm for the 09:26 request); skip it once if context_now_k >= 420 to see whether the platform shrinks the memory for free",
+        "07:45 wake: always start a local timer for 08:40 ET (keep the cache warm for the 09:26 request)",
         "after the EOD commit: if context_now_k >= 400, stepwise forced shrink (step sizes falling near 784k); never inside 09:20-09:35 or 15:45-16:05",
         "short replies and reports; never print whole files or rule sections"
       ],
@@ -2422,7 +2423,16 @@
         "shrink_cost_from_491k": "about 10M weighted, payback about 30 requests",
         "free_platform_shrink": "once: Mon 11/30 09:26:24 ET, 422k -> 24k in 40 ms after a 99-minute gap (precomputed); not on 12/4 at 390k"
       },
-      "projection_20261205": "week so far 49M (Fri 46M); Mon-Thu about +80M with the routine, +130M without; lockouts seen at 75M and 83M, one clean week at 125M -> another lockout is likely; the number of wakes is the owner's setting"
+      "projection_20261205": "week so far 49M (Fri 46M); Mon-Thu about +80M with the routine, +130M without; lockouts seen at 75M and 83M, one clean week at 125M -> another lockout is likely; the number of wakes is the owner's setting",
+      "observations": [
+        {
+          "date": "2026-12-11",
+          "t": "09:26 ET",
+          "what": "no keep-warm timer after the 07:45 turn (it ended near 450k at 07:55); 91 minutes later the 09:26 request found a 454k memory and rewrote it cold (about 0.39M tokens written, 4.9M weighted). No platform shrink.",
+          "conclusion": "the free shrink of 11/30 (422k, 99-minute gap) is not reliable: seen once, absent on 12/4 (390k) and 12/11 (454k). Do not plan on it. From now on always run the 08:40 keep-warm timer and shrink by force when the memory is 400k or more.",
+          "action": "forced stepwise shrink started at 09:27 ET (flat, nothing due before 15:36)"
+        }
+      ]
     }
   },
   "human_directives": [
