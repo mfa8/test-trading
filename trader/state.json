@@ -2,15 +2,15 @@
   "schema": 3,
   "active_rules": "trader/RULES_v3.md",
   "strategy": "T3X v2.1: v1.8 NVDA-2x overnight engine with market-trend sizing (RULES_v3 \u00a713) and a fractional top-up; weekly lab (\u00a714); FFB-L options sleeve (inactive until options approval)",
-  "mode": "IN_POSITION_OVERNIGHT",
-  "mode_reason": "night 50 entered Wed 11/25 15:52 ET at the DOWN-trend size (0.25 of E); held over Thanksgiving; exit Fri 11/27 09:31:05 ET",
+  "mode": "FLAT",
+  "mode_reason": "night 52 sold by the dead-man order Mon 12/7 09:30:01 ET while the session was locked out (12/7-12/11); flat since; back Fri 12/11 07:45 ET",
   "wake": {
     "n": 40,
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-05T19:33:03Z",
-    "loop_note": "Lab 12/5 (no orders): week 13 measured; s3(f) for 12/7 +0.160% (t 0.23) -> leg on; dead-man order still queued Sat 14:26 ET; usage by day measured (Fri 46.1M at",
+    "last_heartbeat_utc": "2026-12-11T12:50:05Z",
+    "loop_note": "Back from lockout (Mon 12/7 before 07:45 ET to Fri 12/11 05:00 ET; 68 wakes missed). N52: the dead-man order survived the weekend and sold 1.851643 NVDL at Mon ",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -22,7 +22,7 @@
     "pause_trigger_frac": 0.8,
     "pause_until_session": "2026-11-16",
     "sessions_done": 0,
-    "nights_held": 51,
+    "nights_held": 52,
     "R_history": [],
     "night_returns": [
       {
@@ -407,6 +407,18 @@
         "topup_order_id": "6b09c356-7c28-4501-b3ac-43e77a13a97d",
         "exit_order_id": "6b0d88b3-812a-479f-92b9-88a254390e72",
         "exit_frac_order_id": "6b0d88bf-d4f6-4a1d-a242-8dd7068f78d1"
+      },
+      {
+        "date": "2026-12-04",
+        "basket": "NVDL x1.851643 (v1.8, DOWN-trend size: 1 share + 9.81 top-up)",
+        "pnl": -2.61,
+        "pct": -12.23,
+        "note": "weekend hold; the session was locked out from before Mon 07:45 ET (usage limit) until Fri 12/11 05:00 ET, so no cancel was sent and the dead-man order (SELL 1.851643 market, queued Fri 16:01:19) was the exit: five executions 10.11-10.12 between 09:30:01.05 and 09:30:01.45 ET, average 10.1142. NVDL opened 10.08 (-12.95% vs close 11.58; NVDA open 129.68, -6.58%; QQQ open 646.74, -1.17%). Proceeds 18.7279 vs cost 21.3375: -2.6096 (-12.23%). For the record only (not evidence on exit timing, s15(d)): the 09:31:15 15-second bar averaged 9.943, so the fill was 1.72% above where the 09:31:05 routine would have sold, and 0.34% above the opening print.",
+        "entry_order_id": "6b1327f9-8c4e-4a24-b0bb-c5685057cb2c",
+        "topup_order_id": "6b132804-620a-404a-adbb-39964cc90aca",
+        "exit_order_id": "6b132a1f-6e29-41d5-9f15-66688034f554",
+        "exit_frac_order_id": null,
+        "exit_kind": "ovn-dm"
       }
     ],
     "end_date": null,
@@ -610,7 +622,11 @@
           "vs_prior_close": "DOWN",
           "vs_open": "DOWN (NVDA open 140.03 -> 138.10 at 15:50)",
           "NVDA_1550_chg_vs_pc_pct": -8.28,
-          "realized": "pending Mon 12/7 exit",
+          "realized": {
+            "taken_pnl": -2.61,
+            "pct": -12.23,
+            "note": "DOWN-session night that lost; skipping it would have saved 2.61"
+          },
           "note": "NVDA gapped down 7.0% at the open and closed lower still; weekend hold; first night after the 3.5-day usage lockout"
         }
       ],
@@ -660,6 +676,29 @@
             "usd_1sh": 2.93
           },
           "note": "second trigger; no live fill (session locked out), so this entry is marked, not observed. n=2, both large gains from waiting; still no behaviour change: hold-through was tested and rejected on 11/9 and two cases prove nothing."
+        },
+        {
+          "date": "2026-12-07",
+          "night": 52,
+          "trigger": "NVDA open 129.68 (-6.58% vs 138.81); QQQ open -1.17%",
+          "at_fill": {
+            "kind": "dead-man market order at the open (session locked out)",
+            "t": "09:30:01 ET",
+            "NVDL_fill": 10.1142,
+            "NVDL_open_print": 10.08
+          },
+          "after": {
+            "NVDL_0932_low": 9.7,
+            "NVDL_day_low": 9.55,
+            "NVDL_close": 10.26,
+            "NVDA_close": 130.87,
+            "at_1000": "not read"
+          },
+          "delay_gain": {
+            "to_close_pct_vs_fill": 1.44,
+            "worst_pct_vs_fill": -5.58
+          },
+          "note": "third trigger and the first with a real fill at the open. Waiting to the close would have gained 1.4% after a 5.6% drawdown: no gain worth the risk. n=3; no behaviour change."
         }
       ],
       "trend_filter": {
@@ -763,7 +802,11 @@
             "dist_pct": -4.37,
             "size_taken": "1 share + 9.81 top-up = 21.3375 (0.25 of E)",
             "full_size_counterfactual": "7 shares + 2.95 top-up = 83.66 (0.98 of E)",
-            "realized": "pending Mon 12/7 exit"
+            "realized": {
+              "taken_pnl": -2.61,
+              "full_size_counterfactual_pnl": -10.27,
+              "note": "DOWN night that lost 12.2%: full size (7.2561 shares, 83.66) sold at the same 10.1142 would have lost 10.27 against 2.61 taken; the reduced size saved 7.66"
+            }
           }
         ]
       }
@@ -1345,6 +1388,38 @@
         "NVDA_prev_close": 150.57,
         "QQQ_open": 660.75,
         "note": "lockout night (not held); NVDA open -7.0%: crash-open threshold (-5%) met, no position"
+      },
+      "2026-12-07": {
+        "NVDL_open": 10.08,
+        "NVDA_open": 129.68,
+        "NVDL_prev_close": 11.58,
+        "NVDA_prev_close": 138.81,
+        "QQQ_open": 646.74,
+        "note": "night 52 spans the weekend: close 12/4 -> open 12/7; NVDL close-to-open -12.95%, NVDA -6.58%, QQQ -1.17%; crash-open threshold met (logged); sold by the dead-man order at 09:30:01"
+      },
+      "2026-12-08": {
+        "NVDL_open": 10.25,
+        "NVDA_open": 130.77,
+        "NVDL_prev_close": 10.26,
+        "NVDA_prev_close": 130.87,
+        "QQQ_open": 646.23,
+        "note": "lockout night (not held); NVDL close-to-open -0.10%"
+      },
+      "2026-12-09": {
+        "NVDL_open": 10.125,
+        "NVDA_open": 129.96,
+        "NVDL_prev_close": 10.09,
+        "NVDA_prev_close": 129.86,
+        "QQQ_open": 646.68,
+        "note": "lockout night (not held); NVDL close-to-open +0.35%"
+      },
+      "2026-12-10": {
+        "NVDL_open": 10.2399,
+        "NVDA_open": 130.735,
+        "NVDL_prev_close": 10.59,
+        "NVDA_prev_close": 132.82,
+        "QQQ_open": 646.71,
+        "note": "lockout night (not held); NVDL close-to-open -3.31%"
       }
     },
     "todo": [
@@ -1355,194 +1430,83 @@
     ]
   },
   "account": {
-    "equity": 85.47,
-    "cash": 64.03,
-    "asof": "16:02 ET 2026-12-04 (mark at the last regular trade 11.58; broker total 85.40 after hours)"
+    "equity": 82.75,
+    "cash": 82.75,
+    "asof": "2026-12-11 07:49 ET (broker total, all cash)"
   },
   "ranking": {
     "SUPERSEDED": "The September 30-night ranking (picks METU, AAPU) is retired: since v1.6 (2026-10-14) the engine holds NVDA-2x only, and since v1.8 (2026-11-10) NVDL only. Weekly rank tables are information only: research/rank_*.json. Size comes from campaign.sizing and campaign.pause.",
     "asof_of_removed_block": "2026-09-28"
   },
   "position": null,
-  "positions": [
-    {
-      "sym": "NVDL",
-      "qty": 1.851643,
-      "whole": 1,
-      "frac": 0.851643,
-      "entry": 11.5235,
-      "cost": 21.3375,
-      "entry_t": "2026-12-04T15:52:09.40 ET (core) / 15:52:20.90 ET (top-up)",
-      "order_id": "6b1327f9-8c4e-4a24-b0bb-c5685057cb2c",
-      "topup_order_id": "6b132804-620a-404a-adbb-39964cc90aca",
-      "leg": "overnight",
-      "n": 52,
-      "basket_version": "v1.8 DOWN f 0.25 (1 share + 9.81 top-up)",
-      "deadman": {
-        "order_id": "6b132a1f-6e29-41d5-9f15-66688034f554",
-        "ref_id": "f91d7336-ab90-458a-a2ad-25c0c35482d9",
-        "qty": "1.851643",
-        "placed": "2026-12-04 16:01:19 ET",
-        "review": "order_checks {} (no alerts); customer_approval_required false",
-        "state_at_placement": "queued",
-        "reads": [
-          {
-            "t": "16:01:22 ET",
-            "state": "queued",
-            "cumulative_quantity": 0,
-            "shares_available_for_sells": 0,
-            "shares_held_for_sells": 1.851643
-          },
-          {
-            "t": "16:01:27 ET",
-            "state": "queued (open-orders list)"
-          },
-          {
-            "t": "2026-12-05 14:26 ET (Sat, lab read)",
-            "state": "queued",
-            "cumulative": "0",
-            "held_for_sells": "1.851643",
-            "available": "0"
-          }
-        ],
-        "ref_id_note": "The broker shows ref_id 01a242dc-89c6-7acb-af91-6fafd4049cb9 for this order, not the one sent (f91d7336-...). Never rely on the ref_id alone for a retry: read the open orders first (s15(b)3). At the next entry compare the tool's ref_id with the order's (L21)."
-      }
-    }
-  ],
+  "positions": [],
   "open_orders": [],
   "today": {
-    "date": "2026-12-04",
-    "exit_done": "n/a (flat)",
-    "entry_done": true,
-    "eod_done": true,
-    "back_from_lockout": "07:45 ET: first request since Mon 16:11 ET; 52 queued wakes read; broker: no positions, no orders since 11/30, cash 85.37",
-    "official_closes": {
-      "2026-11-30": {
-        "QQQ": 658.15,
-        "NVDA": 152.55,
-        "SMH": 449.22,
-        "NVDL": 14.07
-      },
-      "2026-12-01": {
-        "QQQ": 670.01,
-        "NVDA": 156.67,
-        "SMH": 467.13,
-        "NVDL": 14.9
-      },
-      "2026-12-02": {
-        "QQQ": 666.26,
-        "NVDA": 151.72,
-        "SMH": 455.42,
-        "NVDL": 14.01
-      },
-      "2026-12-03": {
-        "QQQ": 672.16,
-        "NVDA": 150.57,
-        "SMH": 469.17,
-        "NVDL": 13.76
-      },
-      "source": "daily bars (11/30 to 12/2); 12/3 confirmed by the quote's official close"
-    },
-    "premarket_0746": {
-      "NVDL": "12.48 x 12.49 (-9.3%)",
-      "NVDA": 143.63,
-      "NVDA_pct": -4.6,
-      "QQQ": 662.32,
-      "QQQ_pct": -1.5,
-      "SMH": 450.2,
-      "SMH_pct": -4.0
-    },
-    "status_0745": "get_session returned no rate_limit_info at the first request after the reset; re-read at 15:36 (missing counts as not allowed, s15(a))",
-    "pause_check": "E 85.37 above 82.89 (level through today): normal s13 sizing",
-    "usage_0745": {
-      "requests": 1,
-      "context_k": 228
-    },
-    "plan": "Mon 12/7 (night 52 exit day; PAUSE level 70.22). 07:45: get_session status; get_equity_orders(order_id 6b132a1f-6e29-41d5-9f15-66688034f554): still open (queued/confirmed) -> queue verified, record the state in positions[0].deadman.reads, mode stays normal. Gone with the shares still held -> ops.deadman.queue_fail_dates += date, mode strict, tell the owner, re-place before 09:20 with deadman.py 52 20261204 NVDL Q --again (whole shares only if the vanished order was fractional; not if the owner cancelled it). Add official 12/4 closes (trend.py add 2026-12-04 QQQ= NVDA= SMH=). Start a local timer for 09:24:30. 09:26:00 to 09:28:30, only if status is 'allowed' and the broker answers: cancel_equity_order(order_id). CONFIRMED by 09:29:30 = order state cancelled AND shares_available_for_sells = 1.851643. Then 09:29 shadow quote (NVDL, NVDA, QQQ) and the 09:31:05 exit: quote -> exit_ovn.py 52 20261207 NVDL:1:BID -> SELL 1 limit -> verify filled (60 s -> --reprice; 60 s -> market) -> exit_frac.py 52 20261207 NVDL 0.851643 -> market sell -> verify flat. Cancel not confirmed: place nothing before the open and send no further cancel before it; from 09:30:00 read orders + positions every 15 s to 09:33:00; if the dead-man order filled, that is the exit (exit_kind ovn-dm; filled_session_up_dates += date; tell the owner); if still open at 09:33:00 cancel, confirm (no open order, shares available = held), then s5 at once. Records T3X-N52: qty 1.851643, entry avg 11.5236, cost 21.3375, entry order 6b1327f9-8c4e-4a24-b0bb-c5685057cb2c, top-up 6b132804-620a-404a-adbb-39964cc90aca. s3(f) Monday check is computed at the Sat 12/5 lab (or Mon 07:45 if the lab did not run): extend research/edge_decay/overnight_thru_20261127.csv with close->open 11/27->11/30 -4.57, 11/30->12/1 +6.22, 12/1->12/2 -4.50, 12/2->12/3 -7.49, 12/3->12/4 -14.03; mean <= 0 -> cash for the week. 15:36 pre-entry (s15(a) NORMAL), 15:50 trend, 15:52 entry night 53, 16:01 dead-man order (deadman.py 53 20261207 NVDL Q; no review needed after the first live use), EOD. LAB ADDENDUM (2026-12-05 14:33 ET): s3(f) for the week of 12/7 = +0.160% (t 0.23) -> overnight leg ON. The dead-man order was still queued on Sat 12/5 14:26 ET. At the 07:45 wake also start a local keep-warm timer for 08:40 ET (L22) besides the 09:24:30 timer; reply to it in one line. Official 12/4 day-bar closes for the cross-check: QQQ 654.41, NVDA 138.81, SMH 440.79, NVDL 11.58 (add with trend.py after reading the quote's prior close).",
-    "pre_entry": {
-      "t": "15:36 ET",
-      "rate_limit_info": {
-        "isUsingOverage": false,
-        "rateLimitType": "seven_day",
-        "resetsAt": 1796983200,
-        "status": "allowed"
-      },
-      "usage": {
-        "requests": 35,
-        "cache_read_M": 13.48,
-        "weighted_M": 23.2,
-        "context_k": 431
-      },
-      "deadman_mode": "normal",
-      "broker": "no positions, no open orders, cash 85.37, trade approvals off",
-      "gate": "s15(a) NORMAL: status exactly 'allowed' -> ENTER",
-      "pause": "E 85.37 > 82.89: normal s13 sizing"
-    },
-    "open_prints": {
-      "NVDL": 11.83,
-      "NVDA": 140.03,
-      "QQQ": 660.75,
-      "NVDL_vs_close_pct": -14.03,
-      "NVDA_vs_close_pct": -7.0,
-      "QQQ_vs_close_pct": -1.7
-    },
-    "trend_1550": {
-      "QQQ": 655.45,
-      "flip": 685.383,
-      "dist_pct": -4.37,
-      "state": "DOWN",
-      "f": 0.25,
-      "NVDA": 138.1,
-      "NVDA_chg_pct": -8.28,
-      "SMH": 441.89,
-      "NVDL_bid": 11.49,
-      "NVDL_ask": 11.51
-    },
-    "entry": {
-      "night": 52,
-      "core": {
-        "t": "15:52:09.40 ET",
-        "order_id": "6b1327f9-8c4e-4a24-b0bb-c5685057cb2c",
-        "limit": 11.55,
-        "fill": 11.5275,
-        "quote": "11.52 x 11.53"
-      },
-      "topup": {
-        "t": "15:52:20.90 ET",
-        "order_id": "6b132804-620a-404a-adbb-39964cc90aca",
-        "dollars": 9.81,
-        "qty": 0.851643,
-        "fill": 11.5189
-      },
-      "qty": 1.851643,
-      "cost": 21.3375,
-      "avg": 11.5235,
-      "cash_after": 64.03,
-      "broker_total": 85.36,
-      "pct_of_E": 25.0
-    },
-    "eod": {
-      "t": "16:02 ET",
-      "E_broker": 85.4,
-      "E_bid": 85.38,
-      "E_mark": 85.47,
-      "cash": 64.03,
-      "position": "NVDL 1.851643 (cost 21.3375)",
-      "open_orders": "1: dead-man SELL 1.851643 market gfd regular_hours, queued",
-      "last_regular_trades": {
-        "QQQ": 654.56,
-        "NVDA": 138.63,
-        "SMH": 440.79,
-        "NVDL": 11.58,
-        "note": "official closes are added at the Mon 07:45 wake"
-      },
-      "usage_1601": {
-        "requests": 54,
-        "cache_read_M": 22.16,
-        "weighted_M": 33.0,
-        "context_k": 445
+    "date": "2026-12-11",
+    "exit_done": "n/a (flat; night 52 was sold by the dead-man order on Mon 12/7)",
+    "entry_done": false,
+    "eod_done": false,
+    "back_from_lockout": {
+      "t": "2026-12-11 07:49 ET",
+      "lockout": "Mon 12/7 before 07:45 ET to Fri 12/11 05:00 ET; 68 wakes missed",
+      "broker": "no position, no open order, cash 82.75; orders since 12/4: the two entry buys and the dead-man sell (filled Mon 09:30:01, avg 10.1142)",
+      "n52": {
+        "proceeds": 18.7279,
+        "cost": 21.3375,
+        "pnl": -2.6096,
+        "pct": -12.23
       }
-    }
+    },
+    "official_closes": {
+      "12/4": {
+        "QQQ": 654.41,
+        "NVDA": 138.81,
+        "SMH": 440.79,
+        "NVDL": 11.58
+      },
+      "12/7": {
+        "QQQ": 644.16,
+        "NVDA": 130.87,
+        "SMH": 423.32,
+        "NVDL": 10.26
+      },
+      "12/8": {
+        "QQQ": 649.73,
+        "NVDA": 129.86,
+        "SMH": 422.91,
+        "NVDL": 10.09
+      },
+      "12/9": {
+        "QQQ": 653.69,
+        "NVDA": 132.82,
+        "SMH": 435.76,
+        "NVDL": 10.59
+      },
+      "12/10": {
+        "QQQ": 632.6,
+        "NVDA": 125.57,
+        "SMH": 413.49,
+        "NVDL": 9.41
+      }
+    },
+    "premarket_0747": {
+      "NVDL": "9.41 x 9.42 (flat vs close 9.41)",
+      "NVDA": "125.67 x 125.75 (+0.1%)",
+      "QQQ": "633.65 x 633.73 (+0.2%)",
+      "SMH": "416.03 x 416.92 (+0.7%)"
+    },
+    "status_0745": {
+      "status": "allowed",
+      "rateLimitType": "seven_day",
+      "resetsAt": 1797588000,
+      "resets": "Fri 12/18 05:00 ET"
+    },
+    "pause_check": "E 82.75 vs level 68.56 -> no PAUSE; KILL 50 not near",
+    "usage_0745": {
+      "week_start": "Fri 12/11 05:00 ET",
+      "context_k": "393 at the first request (the queued wake notices of the lockout are about 200k of it)"
+    },
+    "plan": "Fri 12/11 (flat; back from the lockout of 12/7-12/11). No exit today. MEMORY (L22 experiment): no keep-warm timer this morning. At the 09:26 wake run usage.py: if context_now_k is small the platform shrank the memory for free (record it in ops.usage_routine); if it is still 400 or more, do the forced stepwise shrink at once (flat, nothing due before 15:36). Idle wakes: ReadNotifications + one line. 15:36 PRE-ENTRY: get_session -> rate_limit_info (s15(a) NORMAL mode: enter only if status is exactly 'allowed'; resetsAt 1797588000 = Fri 12/18 05:00 ET, so no reset override); usage.py; get_trade_approval_setting; positions + open orders + portfolio (expect flat, cash 82.75); read today's 14:30Z minute bar (NVDL, NVDA, QQQ opens) for f3_inputs 12/11 and the 12/10 cash-night outcome (NVDL close 9.41). s3(f) for this week = +0.160% -> leg ON; no NVDA earnings night; PAUSE level 68.56 vs E 82.75 -> no PAUSE. Not entering = cash, said in the journal and to the owner. 15:50 TREND: quotes QQQ/NVDA/SMH -> trend.py state QQQ= NVDA= SMH= --log (QQQ 632.60 at the 12/10 close against a line near 685 -> expect DOWN, f 0.25). 15:52 ENTRY night 53: NVDL quote -> entry_v18.py core 53 20261211 ASK LAST 82.75 down -> BUY limit (gfd, regular_hours, that ref_id) -> verify filled (15:55 cancel/re-price once to ask + 0.3%; 15:58 cancel) -> entry_v18.py topup 53 20261211 82.75 SPENT down -> dollar market buy if >= 2.00 -> verify. Waking after 15:57 -> skip the night. 16:01:00 or later DEAD-MAN: positions + open orders (Q = shares_available_for_sells = quantity, no open order) -> deadman.py 53 20261211 NVDL Q -> SELL market Q gfd regular_hours with that ref_id -> read back by id (open state, cumulative 0, available fell by Q) -> record in positions[0].deadman, ops.deadman.last = 'full'. EOD: equity.csv, DAY-20261211.md, WEEK-T3X-14.md, STATUS.md, commit; then the stepwise shrink if context_now_k >= 400. Sat 12/12 14:23 lab: s3(f) for the week of 12/14 (extend overnight_thru_20261204.csv with 12/4->12/7 -12.953, 12/7->12/8 -0.097, 12/8->12/9 +0.347, 12/9->12/10 -3.306, 12/10->12/11 from today's open); judge L22; lockout lessons (limit hit at 53M of own usage with nothing after Sat). Mon 12/14 if a position is held: 07:45 read the dead-man order by id (still open -> verified); local timer 09:24:30; cancel 09:26:00-09:28:30 only if status is 'allowed' and the broker answers; CONFIRMED by 09:29:30 = order cancelled AND shares_available_for_sells = quantity; then 09:29 shadow quote and the 09:31:05 exit (exit_ovn.py 53 20261214 NVDL:WHOLE:BID, then exit_frac.py 53 20261214 NVDL FRAC); otherwise s15(c)3 (place nothing before the open; read every 15 s from 09:30:00 to 09:33:00; a fill is the exit, exit_kind ovn-dm)."
   },
   "schedule": {
     "t2x-analyst": "trig_0179RCFwe8dJe1xYhbf4fNhb",
@@ -2291,6 +2255,48 @@
           "pct": -14.03,
           "usd_at_21.34": -2.99
         }
+      },
+      {
+        "date": "2026-12-07",
+        "reason": "session locked out (usage limit); no entry possible",
+        "size_not_taken": "DOWN f 0.25 x 82.75 = 20.69",
+        "outcome": {
+          "basis": "official close -> next open (day bars, read Fri 12/11; NOT booked)",
+          "NVDL_close": 10.26,
+          "NVDL_next_open": 10.25,
+          "pct": -0.1,
+          "usd_at_20.69": -0.02
+        }
+      },
+      {
+        "date": "2026-12-08",
+        "reason": "session locked out (usage limit); no entry possible",
+        "size_not_taken": "DOWN f 0.25 x 82.75 = 20.69",
+        "outcome": {
+          "basis": "official close -> next open (day bars, read Fri 12/11; NOT booked)",
+          "NVDL_close": 10.09,
+          "NVDL_next_open": 10.125,
+          "pct": 0.35,
+          "usd_at_20.69": 0.07
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "session locked out (usage limit); no entry possible",
+        "size_not_taken": "DOWN f 0.25 x 82.75 = 20.69",
+        "outcome": {
+          "basis": "official close -> next open (day bars, read Fri 12/11; NOT booked)",
+          "NVDL_close": 10.59,
+          "NVDL_next_open": 10.2399,
+          "pct": -3.31,
+          "usd_at_20.69": -0.68
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "reason": "session locked out (usage limit); no entry possible",
+        "size_not_taken": "DOWN f 0.25 x 82.75 = 20.69",
+        "outcome": "pending the 12/11 opening print (close 9.41)"
       }
     ],
     "usage_calibration_note": {
@@ -2324,13 +2330,16 @@
       "queue_fail_dates": [],
       "cancel_unconfirmed_dates": [],
       "filled_session_up_dates": [],
-      "left_to_fill_dates": [],
+      "left_to_fill_dates": [
+        "2026-12-07"
+      ],
       "early_fill": null,
       "no_sale_when_down": null,
       "inv9_breach": null,
       "first_live_use_done": true,
       "note": "RULES_v3 s15(f)-(g). Night 51 gets NO dead-man order. First live use: night 52 (Mon 11/30 after the close), review_equity_order first.",
-      "note_20261204": "first live use: fractional quantity accepted as one order; state 'queued' at placement. Unverified until Mon 12/7 07:45: whether it survives the weekend."
+      "note_20261204": "first live use: fractional quantity accepted as one order; state 'queued' at placement. Unverified until Mon 12/7 07:45: whether it survives the weekend.",
+      "note_20261207": "first fill: the order queued Fri 12/4 16:01:19 ET survived the weekend and filled Mon 12/7 at 09:30:01.05-01.45 ET (5 executions, 10.11-10.12, avg 10.1142; official opening print 10.08). The session was down (usage lockout), so the date goes to left_to_fill_dates; no immediate-stop condition (no fill before the open, the order sold, INV-9 intact). Mode stays normal. ref_id: the broker places the order under its approval id, so the ref_id on the order differs from the one sent; that is expected (tool description), retries re-send the original."
     },
     "usage_by_week": [
       {
@@ -2357,12 +2366,11 @@
       },
       {
         "week_start": "2026-12-04",
-        "partial_asof": "2026-12-05 14:33 ET",
-        "requests": 95,
-        "read_M": 32.0,
-        "weighted_M": 56.0,
-        "note": "approximate at the end of the Sat lab; Friday alone 69 requests / 29.4M / 46.1M at a 440k memory (post-lockout restart messages) including a forced shrink of about 10M",
-        "lockout": null
+        "requests": 87,
+        "read_M": 31.84,
+        "weighted_M": 53.0,
+        "note": "Fri 12/4 69 requests / 29.4M / 46.1M; Sat lab about 18 requests / 2.4M / 6.9M; nothing after",
+        "lockout": "between Sat 12/5 14:35 ET and Mon 12/7 07:45 ET, to Fri 12/11 05:00 ET"
       }
     ],
     "lockouts": [
@@ -2381,6 +2389,22 @@
         "position_at_lockout": "none (cash night by the s15(a) gate)",
         "orders_during": 0,
         "note": "the session made no request while the limit was reached, so other usage on the account reached it; the platform warning preceded the lockout by 1 to 16 hours"
+      },
+      {
+        "start": "between Sat 2026-12-05 14:35 ET (last completed request, end of the lab) and Mon 2026-12-07 07:45 ET (first refused wake)",
+        "end": "Fri 2026-12-11 05:00 ET (weekly reset); first request after it 07:45 ET",
+        "warning_first_seen": "none: status was 'allowed' (seven_day) at Fri 12/4 15:36 ET, the last read before the entry; not read on Sat",
+        "own_usage_week": {
+          "requests_served": "about 87",
+          "cache_read_M": 31.84,
+          "cache_write_M": 1.25,
+          "weighted_M": 53.0,
+          "note": "all of it on Fri 12/4 (46M, at a 440k memory after the previous lockout) and the Sat lab (7M); nothing after Sat 14:35"
+        },
+        "wakes_missed": 68,
+        "position_at_lockout": "NVDL 1.851643 (night 52) with the dead-man order queued",
+        "orders_during": "1 fill: the dead-man order sold everything at Mon 09:30:01 ET",
+        "note": "the limit was reached with no request of this session between Sat 14:35 and Mon 07:45, at 53M weighted of own usage (earlier lockouts: 75M and 83M; one clean week at 125M). So either other usage on the account consumed the rest or the allowance is smaller than assumed; either way this session cannot predict it. The dead-man order did what it was built for: without it the position would have been stranded until Fri 12/11 (NVDL 9.41 pre-market, another -7% from the fill)."
       }
     ],
     "usage_routine": {

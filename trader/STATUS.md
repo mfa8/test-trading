@@ -1,25 +1,16 @@
 # T3X STATUS: Overnight Engine (started 2026-09-09)
 
-**Mode:** IN_POSITION_OVERNIGHT (as of the Fri 12/4 close).
+**Mode:** FLAT (as of Fri 12/11 07:55 ET). Account value $82.75, all cash. No open orders.
 
-**Lab Sat 12/5:** no rule changed. Monday's check (s3(f)) is +0.160% a night over the last 120 nights, so the overnight trade stays on next week, at the reduced size while QQQ is under its 200-day line. The resting NVDL sell order was still queued on Saturday afternoon. Usage: the week has already used 49M of weighted tokens (46M on Friday); another lockout this week is likely unless the wake cadence, the model or the allowance changes (owner's decision).
-- **Night 52 entered Fri 12/4 at 15:52:** NVDL 1.851643 at an average of 11.5236 (cost 21.3375, 25% of equity). DOWN-trend size: QQQ is 4.4% under its 200-day average. Weekend hold; **exit Mon 12/7 at 09:31:05**.
-- **A resting sell order is queued at the broker (first live use of RULES_v3 s15):** SELL 1.851643 NVDL at market, order `6b132a1f-6e29-41d5-9f15-66688034f554`, placed 16:01:19 Fri. Monday: read it at 07:45, cancel it between 09:26:00 and 09:28:30, confirm, then the normal exit (`tools/exit_ovn.py 52 20261207 NVDL:1:BID`, then `tools/exit_frac.py 52 20261207 NVDL 0.851643`). If the cancel is not confirmed, place nothing before the open and follow s15(c)3. If the session is locked out, the broker sells at the open. Full steps: `state.today.plan`.
-- **Usage lockout Mon 11/30 evening to Fri 12/4 05:00 ET.** The account was in cash throughout (the entry gate refused Monday's entry on the platform's warning). Three nights missed; record in `state.ops.lockouts` and `state.ops.guard_cash_nights`.
-- Night 51 sold Mon 11/30 for +0.13 (+0.63%). Night 50 +0.00; night 49 +5.94.
-- s3(f) edge check for Mon 12/7: computed at the Sat 12/5 lab (inputs in `state.today.plan`). Last value +0.364% (11/30).
-- Exit timing: the 09:29 quote has averaged 0.49% above the 09:31 sale over 19 measured mornings (t 1.33, bar 2.0 at the 40-night review). No change.
-- The day leg is SUSPENDED.
+**What happened this week (12/7–12/11):** the session was locked out by the usage limit from before Monday 07:45 ET until Friday 05:00 ET (68 wakes missed). The safety sell order placed Friday 12/4 after the close did its job: it stayed queued over the weekend and sold all 1.851643 NVDL at Monday's open (09:30:01 ET, average $10.1142). Night 52 lost $2.61 (−12.2%): NVIDIA gapped down 6.6% over the weekend. Without the order the shares would have sat unsold until Friday, when NVDL was near $9.41. The three later nights (Mon–Wed) were not traded; at the reduced size they would have summed to about −$0.63.
 
-**Equity:** 85.47 at the 12/4 close (cash 64.03 + NVDL 1.851643 marked 11.58).
-- Start 98.75. HWM 107.11 (10/12).
-- PAUSE level 82.89 through 12/4, **70.22 on 12/7, 68.56 from 12/8** (`campaign.pause_schedule`). KILL 50.
+**Campaign so far:** 52 nights, 23 up / 28 down / 1 flat. Start $98.75, now $82.75.
 
-**Campaign:** 51 nights closed, -18.74 on the strategy basis (23 wins, 27 losses, 1 flat; nights 46 and 47 are marked, not filled). In the account the same nights total -16.72. Night 52 is open.
+**Rules in force:** RULES_v3 (engine v1.8). One symbol (NVDL), bought 15:52 ET, sold 09:31:05 ET next session. Size 0.98 of the account when QQQ is above its 200-day line, 0.25 when below (now below: QQQ 632.60 against a line near 685). PAUSE level $68.56; KILL at $50. Usage guard (§15): enter only when the platform status is "allowed"; after every entry a market sell order is queued for the next open and cancelled at 09:26 if the session is alive.
 
-**Running lean** (`state.ops.usage_discipline`, `state.ops.usage_guard`): idle wakes are answered with one line; one commit at the end of the day plus one per action; no multi-agent work. Fri 12/4 cost 54 requests and 22.2M re-read tokens at a context of about 430k; the context is being shrunk Friday evening (`state.ops.compaction_plan`). The weekly reset is Fridays 05:00 ET. Usage by week: `state.ops.usage_by_week`.
+**Next:** Fri 12/11 15:36 pre-entry check, 15:52 entry of night 53 if the status is "allowed", 16:01 safety sell order; Sat 12/12 lab; Monday's on/off check is computed there.
 
-**Waiting on the owner:** usage (extra usage with a cap / cheaper model / as is: another lockout is likely without a change); hourly instead of half-hourly wakes; ultracode on or off; the watchdog task; a daily "sale done" alert.
+**Owner decisions still open:** (1) usage: this session reached the weekly limit after about 1.5 days of work this week (53M weighted tokens), so it will keep missing most of each week unless the wake cadence drops (reply "hourly"), a cheaper model is chosen, or extra usage is allowed with a cap; (2) Ultracode on or off; (3) a daily phone alert when the sale is done.
 
 **Why the account is down (post-mortem 11/10, independently checked; `research/POSTMORTEM-20261110.md`):**
 - It did not bleed slowly. On Fri 11/6 it stood at 103.61, above the 98.75 start. Two nights then lost 21.27 (11/6→11/9: −15.84; 11/9→11/10: −5.43). The other 42 nights together made +1.50.
