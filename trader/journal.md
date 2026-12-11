@@ -634,3 +634,4 @@
 2026-12-11T14:26:52Z OPS 09:26 wake: no platform shrink (memory 454k, cold rewrite 4.9M weighted); L22 observation recorded; keep-warm timer becomes unconditional; forced stepwise shrink started 09:27 ET. Flat; next action 15:36 pre-entry.
 2026-12-11T14:29:56Z OPS 09:29 ET shrink done: context 454k -> 105k; week so far 19 req, 24.5M weighted. Flat, cash 82.75, no orders. Next: 15:36 pre-entry.
 2026-12-11T20:31:29Z PRE 15:31 ET pre-entry: status allowed (seven_day); approvals off; flat, no open orders, cash 82.75. Opens today NVDL 9.3597 NVDA 125.37 QQQ 633.65; 12/10 cash night -0.53% (not held). Gate passes; trend at 15:50, entry N53 at 15:52.
+2026-12-11T20:52:39Z ENTRY 15:52:14 ET ENTRY N53: BUY 2 NVDL @ 9.73 (limit 9.74, quote 9.71x9.72) = 19.46, 23.5% of E 82.75; trend DOWN f 0.25 (QQQ 640.84 vs flip 686.34); no top-up (1.22 < 2.00). Cash 63.29. Dead-man order due 16:01.

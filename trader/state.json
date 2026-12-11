@@ -2,15 +2,15 @@
   "schema": 3,
   "active_rules": "trader/RULES_v3.md",
   "strategy": "T3X v2.1: v1.8 NVDA-2x overnight engine with market-trend sizing (RULES_v3 \u00a713) and a fractional top-up; weekly lab (\u00a714); FFB-L options sleeve (inactive until options approval)",
-  "mode": "FLAT",
+  "mode": "IN_POSITION_OVERNIGHT",
   "mode_reason": "night 52 sold by the dead-man order Mon 12/7 09:30:01 ET while the session was locked out (12/7-12/11); flat since; back Fri 12/11 07:45 ET",
   "wake": {
     "n": 40,
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-11T20:31:29Z",
-    "loop_note": "15:31 ET pre-entry: status allowed (seven_day); approvals off; flat, no open orders, cash 82.75. Opens today NVDL 9.3597 NVDA 125.37 QQQ 633.65; 12/10 cash nigh",
+    "last_heartbeat_utc": "2026-12-11T20:52:39Z",
+    "loop_note": "15:52:14 ET ENTRY N53: BUY 2 NVDL @ 9.73 (limit 9.74, quote 9.71x9.72) = 19.46, 23.5% of E 82.75; trend DOWN f 0.25 (QQQ 640.84 vs flip 686.34); no top-up (1.22",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1439,20 +1439,36 @@
   },
   "account": {
     "equity": 82.75,
-    "cash": 82.75,
-    "asof": "2026-12-11 07:49 ET (broker total, all cash)"
+    "cash": 63.29,
+    "asof": "15:52 ET 2026-12-11 (after the entry; broker total 82.7502)"
   },
   "ranking": {
     "SUPERSEDED": "The September 30-night ranking (picks METU, AAPU) is retired: since v1.6 (2026-10-14) the engine holds NVDA-2x only, and since v1.8 (2026-11-10) NVDL only. Weekly rank tables are information only: research/rank_*.json. Size comes from campaign.sizing and campaign.pause.",
     "asof_of_removed_block": "2026-09-28"
   },
   "position": null,
-  "positions": [],
+  "positions": [
+    {
+      "sym": "NVDL",
+      "qty": 2.0,
+      "whole": 2,
+      "frac": 0.0,
+      "entry": 9.73,
+      "cost": 19.46,
+      "entry_t": "2026-12-11T15:52:14.68 ET (core); no top-up (1.22 < 2.00)",
+      "order_id": "6b1c627e-df53-485b-b62e-af1730d827be",
+      "topup_order_id": null,
+      "leg": "overnight",
+      "n": 53,
+      "basket_version": "v1.8 DOWN f 0.25 (2 shares, no top-up)",
+      "deadman": null
+    }
+  ],
   "open_orders": [],
   "today": {
     "date": "2026-12-11",
     "exit_done": "n/a (flat; night 52 was sold by the dead-man order on Mon 12/7)",
-    "entry_done": false,
+    "entry_done": true,
     "eod_done": false,
     "back_from_lockout": {
       "t": "2026-12-11 07:49 ET",
@@ -1548,6 +1564,37 @@
       "f3": "+0.160% -> leg ON",
       "earnings_night": false,
       "pause": "68.56 vs E 82.75 -> no PAUSE"
+    },
+    "trend_1550": {
+      "t": "15:50:08 ET",
+      "QQQ": 640.84,
+      "flip": 686.341,
+      "dist_pct": -6.63,
+      "state": "DOWN",
+      "f": 0.25,
+      "NVDA": 127.985,
+      "SMH": 427.0,
+      "status_recheck": "allowed (seven_day) at 15:50"
+    },
+    "entry": {
+      "night": 53,
+      "core": {
+        "t": "15:52:14.68 ET",
+        "order_id": "6b1c627e-df53-485b-b62e-af1730d827be",
+        "limit": 9.74,
+        "fill": 9.73,
+        "quote": "9.71 x 9.72 (last 9.7187)",
+        "tool_ref_id": "63b4558f-b8f2-45cc-a1f8-560d235135a7",
+        "order_ref_id": "01a266e0-bdb4-73ba-b23b-d959eccc542b"
+      },
+      "topup": null,
+      "topup_note": "target 20.6875 - spent 19.46 = 1.22 < 2.00 -> none",
+      "qty": 2.0,
+      "cost": 19.46,
+      "avg": 9.73,
+      "cash_after": 63.29,
+      "broker_total": 82.75,
+      "pct_of_E": 23.5
     }
   },
   "schedule": {
