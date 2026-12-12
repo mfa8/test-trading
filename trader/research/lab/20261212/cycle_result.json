@@ -1,0 +1,109 @@
+{
+ "f3_prev_check_reproduced": [
+  0.16,
+  7.475,
+  0.23,
+  120
+ ],
+ "f3_now": [
+  -0.025,
+  7.565,
+  -0.04,
+  120
+ ],
+ "f3_window_first_night": "2026-06-18",
+ "f3_window_last_night": "2026-12-10",
+ "new_nights_pct": [
+  [
+   "2026-12-04",
+   -12.953,
+   -6.577
+  ],
+  [
+   "2026-12-07",
+   -0.097,
+   -0.076
+  ],
+  [
+   "2026-12-08",
+   0.347,
+   0.077
+  ],
+  [
+   "2026-12-09",
+   -3.306,
+   -1.57
+  ],
+  [
+   "2026-12-10",
+   -0.585,
+   -0.179
+  ]
+ ],
+ "window_positive_nights": 61,
+ "window_worst5": [
+  [
+   -26.3,
+   "2026-11-11"
+  ],
+  [
+   -14.64,
+   "2026-11-06"
+  ],
+  [
+   -14.6,
+   "2026-11-24"
+  ],
+  [
+   -14.03,
+   "2026-12-03"
+  ],
+  [
+   -12.95,
+   "2026-12-04"
+  ]
+ ],
+ "window_best3": [
+  [
+   6.22,
+   "2026-11-30"
+  ],
+  [
+   10.27,
+   "2026-11-05"
+  ],
+  [
+   64.67,
+   "2026-11-20"
+  ]
+ ],
+ "descriptive_only_not_the_rule": {
+  "mean_ex_best1_pct": -0.569,
+  "median_pct": 0.236,
+  "trimmed_5pct_each_side_pct": -0.085,
+  "last20_mean_pct": -1.073,
+  "last20_positive": 7
+ },
+ "week14_model": {
+  "N52_official_close_to_open_pct": -12.95,
+  "N52_live_pct": -12.23,
+  "entry_vs_close_pct": -0.49,
+  "exit_vs_open_pct": 0.34,
+  "cash_nights_pct": [
+   -0.1,
+   0.35,
+   -3.31,
+   -0.58
+  ],
+  "N53_entry_vs_close_pct": 0.41,
+  "N53_entry_vs_ask_bp": 10.3,
+  "N53_entry_vs_mid_bp": 15.4
+ },
+ "nvda_week": {
+  "close_1204": 138.81,
+  "close_1211": 127.53,
+  "pct": -8.13,
+  "overnight_sum_pct": -8.33,
+  "intraday_sum_pct": 0.21
+ }
+}
