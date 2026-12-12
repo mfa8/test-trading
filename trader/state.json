@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-12T19:29:57Z",
-    "loop_note": "LAB 12/12 (no orders): broker read 14:24 ET: resting sell 6b1c649f queued, 2 NVDL held for it. s3(f) for 12/14 = -0.025% (t -0.04) <= 0 -> overnight leg to CASH",
+    "last_heartbeat_utc": "2026-12-12T19:30:48Z",
+    "loop_note": "OPS L22 amended at the lab: shrink right after the Saturday lab when context >= 200k (now 268k; week so far 99 req, 45.1M weighted). Shrink starts now. Position",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -2624,7 +2624,8 @@
       "steps": [
         "07:45 wake: always start a local timer for 08:40 ET (keep the cache warm for the 09:26 request)",
         "after the EOD commit: if context_now_k >= 400, stepwise forced shrink (step sizes falling near 784k); never inside 09:20-09:35 or 15:45-16:05",
-        "short replies and reports; never print whole files or rule sections"
+        "short replies and reports; never print whole files or rule sections",
+        "(ii-b, added at the 12/12 lab) after the Saturday lab commit, if context_now_k >= 200: forced stepwise shrink then, not at 400. Reason: a shrink is needed about once a week anyway; done right after the lab it makes Monday's cold start and every request of the week re-read about 105k instead of 270k+ (estimated net saving about 19M weighted a week against a cost of about 14M)."
       ],
       "criteria": "judged at the 12/12 and 12/19 labs: no >50k-token write at 09:26 on timer days; Mon-Thu weighted total <= 80M; no order step delayed",
       "facts": {
@@ -2656,6 +2657,11 @@
             "weighted_M": 24.5
           },
           "cost_note": "shrink + the cold 09:26 rewrite took about 15M weighted of the 24.5M used since the Friday reset; day-one cost of carrying 454k across a 4-day lockout"
+        },
+        {
+          "date": "2026-12-12",
+          "at_et": "14:30",
+          "what": "after the lab: context 268k; week so far (since Fri 05:00 ET) 99 requests, 22.37M read, 1.46M write, 45.1M weighted; shrink started under step ii-b"
         }
       ]
     }
