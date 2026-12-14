@@ -1,16 +1,16 @@
 # T3X STATUS: Overnight Engine (started 2026-09-09)
 
-**Mode:** IN POSITION OVER THE WEEKEND (as of Sat 12/12 14:29 ET). Account value about $82.67: 2 NVDL bought Friday at $9.73 (night 53; Friday's close $9.69) and $63.29 cash. One open order: a market sell for both shares, queued for Monday's open as the safety exit (read Saturday 14:24 ET: still queued).
+**Mode:** FLAT, all cash (as of Mon 12/14 09:33 ET). Account value $82.57. Night 53 (2 NVDL bought Friday at $9.73) was sold at Monday's open at $9.64: -$0.18 (-0.92%). The sale was made by the resting safety order, not by the usual 09:31 routine: the cancel sent at 09:26:08 ET was accepted but never confirmed before the open, so nothing else was placed and the order filled at 09:30:01. By 09:31:15 NVDL traded near $9.81, so the opening fill was about 1.7% ($0.34) worse than the 09:31 routine would have got. No open orders.
 
 **From Monday 12/14 the strategy is OFF (cash).** The weekly check (RULES_v3 s3(f)) reads the average NVDL overnight move over the last 120 nights; it is now -0.025%, at or below zero for the first time, so no new nights are opened until a Monday check is positive again. Night 53 is sold Monday morning as planned. The session keeps waking and reporting.
 
 **What happened last week (12/7-12/11):** the session was locked out by the usage limit from before Monday 07:45 ET until Friday 05:00 ET. The safety sell order placed Friday 12/4 sold all 1.851643 NVDL at Monday's open (average $10.1142). Night 52 lost $2.61 (-12.2%): NVIDIA gapped down 6.6% over the weekend. Four nights (Mon-Thu) were not traded; at the reduced size they would have summed to about -$0.75.
 
-**Campaign so far:** 52 closed nights, 23 up / 28 down / 1 flat. Start $98.75, now about $82.67.
+**Campaign so far:** 53 closed nights, 23 up / 29 down / 1 flat. Start $98.75, now $82.57.
 
 **Rules in force:** RULES_v3 (engine v1.8). One symbol (NVDL), bought 15:52 ET, sold 09:31:05 ET next session. Size 0.98 of the account when QQQ is above its 200-day line, 0.25 when below (now below: QQQ 640.57 against a line near 686). Weekly on/off check s3(f): OFF for the week of 12/14. PAUSE level $68.56; KILL at $50. Usage guard (s15): enter only when the platform status is "allowed"; after every entry a market sell order is queued for the next open and cancelled at 09:26 if the session is alive.
 
-**Next:** Mon 12/14: cancel the safety order at 09:26 ET and sell at 09:31:05; if the session is locked out, the broker sells at the open. Then cash for the week. Sat 12/19 lab: the next on/off check, and a review of what the core holding should be (the rule reopens that choice when the check turns the strategy off).
+**Next:** no entries Mon 12/14 - Fri 12/18 (cash by the weekly check). Sat 12/19 lab: recompute the weekly check for Mon 12/21; review the core choice (L25); review the safety-order cancel (first attempt failed to confirm; one more inside 20 sessions rolls the safety-order procedure back by its own rule).
 
 **Lab 12/12:** tested whether weekend holds are worse than weekday nights. Over 2015-2026 the overnight edge in 2x NVIDIA sat in ordinary weekday nights (+0.25% a night); weekend nights averaged about zero. The difference did not reach the bar set in advance, so no rule changed; it is now logged as a shadow. The lockouts have left the weekend night as the only one this account trades.
 
