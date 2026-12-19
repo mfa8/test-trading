@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-19T19:34:40Z",
-    "loop_note": "LAB 12/19 measured: week 15 row (N53 -0.92% vs official -0.41%; cash nights -0.77 +4.16 +11.74 -0.36 = +3.05 not booked); s3(f) week of 12/21 +0.149 -> ON; L22 ",
+    "last_heartbeat_utc": "2026-12-19T19:46:37Z",
+    "loop_note": "LAB 12/19: L26 REJECTED (review: one high-severity design finding; the 11/13 broker outage began inside the wider uncovered window). Proposed ops correction to ",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
