@@ -1,0 +1,107 @@
+{
+ "s3f": {
+  "prev_week_reproduced": [
+   -0.0253,
+   120
+  ],
+  "value_pct": 0.1491,
+  "n": 120,
+  "window": [
+   "2026-06-26",
+   "2026-12-18"
+  ],
+  "sd": 7.622,
+  "t": 0.21,
+  "leg": "ON"
+ },
+ "new_nights (NVDL pct, NVDA pct, NVDL minus 2x NVDA)": [
+  [
+   "12-11->12-14",
+   -0.413,
+   -0.173,
+   -0.068
+  ],
+  [
+   "12-14->12-15",
+   -0.771,
+   -0.388,
+   0.006
+  ],
+  [
+   "12-15->12-16",
+   4.157,
+   1.971,
+   0.214
+  ],
+  [
+   "12-16->12-17",
+   11.735,
+   5.78,
+   0.176
+  ],
+  [
+   "12-17->12-18",
+   -0.36,
+   -0.062,
+   -0.237
+  ]
+ ],
+ "descriptive_only_not_the_rule": {
+  "median_pct": 0.236,
+  "trim5_mean_pct": 0.043,
+  "mean_ex_best1_pct": -0.393,
+  "best3": [
+   10.27,
+   11.74,
+   64.67
+  ],
+  "worst3": [
+   -26.3,
+   -14.64,
+   -14.6
+  ],
+  "last20_mean_pct": 0.788,
+  "positive_share_120": 0.508
+ },
+ "cash_nights_not_booked (night, pct, usd at 20.64)": [
+  [
+   "12-14->12-15",
+   -0.771,
+   -0.16
+  ],
+  [
+   "12-15->12-16",
+   4.157,
+   0.86
+  ],
+  [
+   "12-16->12-17",
+   11.735,
+   2.42
+  ],
+  [
+   "12-17->12-18",
+   -0.36,
+   -0.07
+  ]
+ ],
+ "cash_sum_usd": 3.05,
+ "n53": {
+  "official_close_to_open_pct": -0.413,
+  "taken_pct": -0.925,
+  "entry_vs_close_pct": 0.413,
+  "exit_vs_open_pct": -0.104,
+  "full_size_counterfactual_usd": -0.75,
+  "taken_usd": -0.18
+ },
+ "nvda_week": {
+  "close_1211": 127.53,
+  "close_1218": 141.22,
+  "pct": 10.73,
+  "overnight_sum_pct": 7.13,
+  "intraday_sum_pct": 3.54
+ },
+ "nvdl_week_pct": 20.33,
+ "qqq_week_pct": 5.83,
+ "rows_written": 5
+}

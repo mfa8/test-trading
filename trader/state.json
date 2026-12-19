@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-18T21:13:47Z",
-    "loop_note": "WEEK 15 (12/14-12/18): E 82.65 -> 82.57 (-0.08). N53 -0.18 via the resting order at the open (cancel unconfirmed). s3(f) cash Mon-Fri; four nights not taken abo",
+    "last_heartbeat_utc": "2026-12-19T19:31:26Z",
+    "loop_note": "LAB 12/19 pre-registration (before any run): L26 dead-man cancel while the order is still queued (07:45 wake; four criteria; rollback written); L25 core-choice ",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
