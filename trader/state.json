@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-19T19:31:26Z",
-    "loop_note": "LAB 12/19 pre-registration (before any run): L26 dead-man cancel while the order is still queued (07:45 wake; four criteria; rollback written); L25 core-choice ",
+    "last_heartbeat_utc": "2026-12-19T19:34:40Z",
+    "loop_note": "LAB 12/19 measured: week 15 row (N53 -0.92% vs official -0.41%; cash nights -0.77 +4.16 +11.74 -0.36 = +3.05 not booked); s3(f) week of 12/21 +0.149 -> ON; L22 ",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
