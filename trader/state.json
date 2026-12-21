@@ -9,8 +9,8 @@
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-21T21:07:12Z",
-    "loop_note": "HUMAN STOP 16:06 ET: the owner wrote 'Let's stop this forever'. Campaign ended. trader/HUMAN_STOP created; mode CLOSING(HUMAN). All seven scheduled tasks disabl",
+    "last_heartbeat_utc": "2026-12-21T21:07:35Z",
+    "loop_note": "CORRECTION 16:08 ET: no final check is scheduled (the one-shot wake for Tue 09:35 was not created). Nothing wakes this session again. The queued sell 6b29939b c",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1676,7 +1676,7 @@
       "broker_total": 82.55,
       "pct_of_E": 25.0
     },
-    "plan": "STOPPED BY THE OWNER (2026-12-21 16:06 ET, 'Let's stop this forever'). No entries ever again. No 09:26 cancel on Tue 12/22: the queued market sell 6b29939b-b6e2-4d2b-8554-0320355241e3 sells night 54 (1.787012 NVDL) at the open and that fill is the exit. Tue 12/22 09:35 ET one-shot: read the order and positions; filled -> record the exit (trades.csv N54, equity.csv, nights_held 54), mode DONE, STATUS, commit, push, tell the owner the final cash; not filled with shares held and no open order -> one market sell in regular hours, read back, then record. After that nothing: no lab, no weekly report, no wakes.",
+    "plan": "STOPPED BY THE OWNER (2026-12-21 16:06 ET, 'Let's stop this forever'). No entries ever again. No 09:26 cancel on Tue 12/22: the queued market sell 6b29939b-b6e2-4d2b-8554-0320355241e3 sells night 54 (1.787012 NVDL) at the open and that fill is the exit. No wake is scheduled, so nothing records that sale here. If the session is opened again by the owner: read the order and positions, record the exit (trades.csv N54, equity.csv, nights_held 54), set mode DONE, place nothing.",
     "eod": {
       "t": "16:02 ET",
       "E_mark": 82.82,
@@ -2767,6 +2767,6 @@
       ],
       "note": "disabled, not deleted"
     },
-    "final_check": "one one-shot wake Tue 12/22 09:35 ET to confirm the sale and write the final record; nothing after it"
+    "final_check": "none: no wake is scheduled after the stop. The queued market sell 6b29939b-b6e2-4d2b-8554-0320355241e3 sells night 54 at Tue 12/22's open without the session; the owner sees the fill in the Robinhood app. The exit is therefore NOT recorded in trades.csv/equity.csv and mode stays CLOSING(HUMAN). If this session is ever opened again: read that order and the positions first, record the exit, set mode DONE, and place nothing."
   }
 }

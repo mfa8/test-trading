@@ -10,7 +10,7 @@
 
 **Rules in force:** RULES_v3 (engine v1.8). One symbol (NVDL), bought 15:52 ET, sold 09:31:05 ET next session. Size 0.98 of the account when QQQ is above its 200-day line, 0.25 when below (now below: QQQ 676.33 at 15:50 on 12/21 against a line at 687.58). Weekly on/off check s3(f): ON for the week of 12/21. PAUSE level $68.56; KILL at $50. Usage guard (s15): enter only when the platform status is "allowed"; after every entry a market sell order is queued for the next open and cancelled at 09:26 if the session is alive.
 
-**Next:** one final check on Tue 12/22 at 09:35 ET confirms the sale and writes the final record. Nothing after that.
+**Next:** nothing. The queued sell order closes the position at Tuesday's open on its own and no wake is scheduled, so the sale is not recorded in this repository; it shows in the Robinhood app. To keep the shares instead, cancel that order in the app before 09:30 ET on Tue 12/22.
 
 **Lab 12/19:** (1) The weekly check is positive again, so trading resumes Monday. (2) I tested moving the cancel of the safety order to 07:45, while the broker still holds it. An independent review rejected it: it would leave the position with no safety order from 07:47 to 09:32, and the one broker outage on record began in that window. (3) One rule changed: if the 09:26 cancel fails a second time, the cancel is suspended and the safety order simply sells at the open, instead of the safety order being abolished. While that lasts, the sale happens at the open rather than at 09:31; the first lab afterwards decides whether to keep it. (4) The core-choice review is set for 1/11 with its test written down.
 
