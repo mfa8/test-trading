@@ -2,15 +2,15 @@
   "schema": 3,
   "active_rules": "trader/RULES_v3.md",
   "strategy": "T3X v2.1: v1.8 NVDA-2x overnight engine with market-trend sizing (RULES_v3 \u00a713) and a fractional top-up; weekly lab (\u00a714); FFB-L options sleeve (inactive until options approval)",
-  "mode": "FLAT",
+  "mode": "IN_POSITION_OVERNIGHT",
   "mode_reason": "night 52 sold by the dead-man order Mon 12/7 09:30:01 ET while the session was locked out (12/7-12/11); flat since; back Fri 12/11 07:45 ET",
   "wake": {
     "n": 40,
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-19T19:52:42Z",
-    "loop_note": "LAB 12/19 decisions: s3(f) +0.149 -> leg ON from Mon 12/21. L26 rejected. s15(f) AMENDED (one rule change this week, ops; in force from the 12/21 entry): repeat",
+    "last_heartbeat_utc": "2026-12-21T20:53:16Z",
+    "loop_note": "ENTRY N54 15:52 ET: trend DOWN (QQQ 676.33 vs flip 687.58, -1.64%) -> f 0.25. Core 1 NVDL limit 11.56 filled 11.5472 (15:52:13.58); top-up 9.09 -> 0.787012 @ 11",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1299,11 +1299,11 @@
     "trend": {
       "rule": "\u00a713: QQQ last at 15:50 vs mean of previous 199 official closes; >= -> UP f 0.98; < -> DOWN f 0.25",
       "last": {
-        "date": "2026-11-25",
+        "date": "2026-12-21",
         "basis": "15:50:00 ET live quotes",
-        "qqq": 633.16,
-        "flip": 683.748,
-        "dist_pct": -7.4,
+        "qqq": 676.33,
+        "flip": 687.581,
+        "dist_pct": -1.64,
         "state": "DOWN",
         "f": 0.25
       },
@@ -1563,22 +1563,102 @@
     }
   },
   "account": {
-    "equity": 82.57,
-    "cash": 82.57,
-    "asof": "14:52 ET 2026-12-19 (lab broker read 14:24 ET: total 82.57, cash 82.57; no positions; no open orders)"
+    "equity": 82.55,
+    "cash": 61.93,
+    "asof": "15:52 ET 2026-12-21 (after the night-54 entry; broker total 82.5521, cash 61.93)"
   },
   "ranking": {
     "SUPERSEDED": "The September 30-night ranking (picks METU, AAPU) is retired: since v1.6 (2026-10-14) the engine holds NVDA-2x only, and since v1.8 (2026-11-10) NVDL only. Weekly rank tables are information only: research/rank_*.json. Size comes from campaign.sizing and campaign.pause.",
     "asof_of_removed_block": "2026-09-28"
   },
   "position": null,
-  "positions": [],
+  "positions": [
+    {
+      "sym": "NVDL",
+      "qty": 1.787012,
+      "whole": 1,
+      "frac": 0.787012,
+      "entry": 11.5484,
+      "cost": 20.6372,
+      "entry_t": "2026-12-21T15:52:13.58 ET (core) / 15:52:29.90 ET (top-up)",
+      "order_id": "6b29917d-b794-42a6-ad70-912555aaa791",
+      "topup_order_id": "6b29918d-b640-4d15-860f-1420640ceb36",
+      "leg": "overnight",
+      "n": 54,
+      "basket_version": "v1.8 DOWN f 0.25 (1 share + 9.09 top-up)",
+      "deadman": null
+    }
+  ],
   "open_orders": [],
   "today": {
-    "date": "2026-12-19",
-    "lab_done": "14:52 ET 2026-12-19: week 15 measured; s3(f) +0.149 -> leg ON from Mon 12/21; L26 rejected; s15(f) amended (cancel suspension); L27 and L25 pre-registered; L22 judged",
-    "official_closes_1218": "QQQ 677.90, NVDA 141.22, SMH 470.61, NVDL 11.66 (in research/trend/closes.json, 307 closes)",
-    "trend_preview": "QQQ 677.90 against flip 687.581 -> DOWN, f 0.25, 1.41% below; a 15:50 quote at or above the flip on an entry day means UP, f 0.98",
+    "date": "2026-12-21",
+    "exit_done": null,
+    "entry_done": true,
+    "eod_done": false,
+    "status_0745": {
+      "status": "allowed",
+      "rateLimitType": "seven_day",
+      "resetsAt": 1798192800,
+      "resets": "Fri 12/25 05:00 ET",
+      "t": "07:46 ET",
+      "note": "no position, no dead-man order to read; 08:40 keep-warm timer run"
+    },
+    "preentry_1531": {
+      "at_et": "15:30:41-15:31",
+      "status": "allowed",
+      "rateLimitType": "seven_day",
+      "resetsAt": 1798192800,
+      "gate_15a": "NORMAL mode: status exactly 'allowed' -> entry permitted",
+      "context_now_k": 143,
+      "trade_approvals": "off",
+      "positions": "none",
+      "open_orders": "none",
+      "cash": 82.57,
+      "buying_power": 82.57,
+      "market_hours_resource": "regular 9:30-16:00 ET (read 15:31)",
+      "f3": "+0.149% -> leg ON",
+      "earnings_night": false,
+      "pause": "68.56 vs E 82.57 -> no PAUSE"
+    },
+    "trend_1550": {
+      "t": "15:50:00-15:50:07 ET",
+      "QQQ": 676.33,
+      "flip": 687.581,
+      "dist_pct": -1.64,
+      "state": "DOWN",
+      "f": 0.25,
+      "NVDA": 140.98,
+      "SMH": 461.22,
+      "NVDL_quote": "11.57 x 11.58",
+      "note": "QQQ and SMH quotes show adjusted_previous_close below the official 12/18 close (QQQ 676.7188 vs 677.90, SMH 469.3681 vs 470.61): both look ex-distribution today (about 1.18 and 1.24). The 15:50 state is DOWN with or without adding the distribution back (676.33 + 1.18 = 677.51 < 687.58). For the Sat 12/26 lab: check how trend.py's close series treats distributions (unadjusted closes are used today)."
+    },
+    "entry": {
+      "night": 54,
+      "core": {
+        "t": "15:52:13.58 ET",
+        "order_id": "6b29917d-b794-42a6-ad70-912555aaa791",
+        "limit": 11.56,
+        "fill": 11.5472,
+        "quote": "11.53 x 11.54 (last 11.523)",
+        "tool_ref_id": "6ff19348-2a4f-47a7-a5bd-db273e9b19e9",
+        "order_ref_id": "01a29a60-516b-768a-8b2f-4750fa6165c0"
+      },
+      "topup": {
+        "t": "15:52:29.90 ET",
+        "order_id": "6b29918d-b640-4d15-860f-1420640ceb36",
+        "dollars": 9.09,
+        "qty": 0.787012,
+        "fill": 11.55,
+        "tool_ref_id": "847e0aab-1cb0-45e2-b14c-e472808b34e8",
+        "order_ref_id": "01a29a60-9129-7505-93e2-f794834e2e05"
+      },
+      "qty": 1.787012,
+      "cost": 20.6372,
+      "avg": 11.5484,
+      "cash_after": 61.93,
+      "broker_total": 82.55,
+      "pct_of_E": 25.0
+    },
     "plan": "Mon 12/21: leg ON. 07:45: status + 08:40 keep-warm timer (no position, no dead-man order to read). 15:30: get_session status gate (enter only if exactly \"allowed\"). 15:48 wake: reload Robinhood schemas; 15:50 trend.py state QQQ= NVDA= SMH= --log; 15:52 entry_v18.py core (N54) then top-up if it prints one; 16:01:00+ deadman.py + place the resting market sell; record. Tue 12/22 exit morning: 07:45 read the order by id (queued expected) + 08:40 timer + 09:24:30 timer; 09:26:00+ cancel per s15(c)2 as written (status allowed, broker answering); CONFIRMED by 09:29:30 -> s5 at 09:31:05; otherwise place nothing, the open fill is the exit, add the date to cancel_unconfirmed_dates -> it then holds 2 -> set ops.deadman.cancel_suspended (s15(f) as amended 12/19): from the next exit morning no cancel, the order is the exit, and the Sat 12/26 lab must decide L27. After any dead-man fill: compare the average fill with the official opening print (day bar); more than 0.5% under -> open_fill_miss_dates. Thu 12/24 half day: entry 12:52 (wake 12:44/12:48), dead-man 13:01+; Fri 12/25 market closed; that position exits Mon 12/28. Weekly usage reset Fri 12/25 05:00 ET. Fri 12/25: no session, weekly report on the next session day or at the Sat 12/26 lab. Quarterly review 2027-01-11 (L25, L1, L9, L24; next NVDA earnings date)."
   },
   "schedule": {
