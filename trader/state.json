@@ -2,15 +2,15 @@
   "schema": 3,
   "active_rules": "trader/RULES_v3.md",
   "strategy": "T3X v2.1: v1.8 NVDA-2x overnight engine with market-trend sizing (RULES_v3 \u00a713) and a fractional top-up; weekly lab (\u00a714); FFB-L options sleeve (inactive until options approval)",
-  "mode": "IN_POSITION_OVERNIGHT",
+  "mode": "CLOSING(HUMAN)",
   "mode_reason": "night 52 sold by the dead-man order Mon 12/7 09:30:01 ET while the session was locked out (12/7-12/11); flat since; back Fri 12/11 07:45 ET",
   "wake": {
     "n": 40,
     "utc": "2026-09-18T13:26:43Z",
     "et": "2026-09-18 09:33",
     "phase": "LOOP",
-    "last_heartbeat_utc": "2026-12-21T21:02:25Z",
-    "loop_note": "EOD 12/21 16:02 ET: dead-man order for N54 queued 16:01:15 (market sell 1.787012 NVDL, gfd, regular hours; id 6b29939b; read back 16:01:19 queued, held 1.787012",
+    "last_heartbeat_utc": "2026-12-21T21:07:12Z",
+    "loop_note": "HUMAN STOP 16:06 ET: the owner wrote 'Let's stop this forever'. Campaign ended. trader/HUMAN_STOP created; mode CLOSING(HUMAN). All seven scheduled tasks disabl",
     "last": "2026-11-11T21:02Z EOD (after 20:52Z entry night46)"
   },
   "campaign": {
@@ -1676,7 +1676,7 @@
       "broker_total": 82.55,
       "pct_of_E": 25.0
     },
-    "plan": "Tue 12/22 exit morning (night 54: NVDL 1.787012, cost 20.6372; dead-man order 6b29939b-b6e2-4d2b-8554-0320355241e3). 07:45: read the order by id (queued expected; gone with shares held -> queue_fail_dates, re-place with deadman.py --again before 09:20) + get_session status + trend.py add 2026-12-21 with the official closes + 08:40 keep-warm timer + 09:24:30 timer. 09:26:00 or later, never after 09:28:30, only if status is exactly allowed and the broker answers: cancel_equity_order. CONFIRMED = order cancelled AND shares_available_for_sells = 1.787012 by 09:29:30 -> shadow quote 09:29; s5 at 09:31:05: exit_ovn.py 54 20261222 NVDL:1:BID (limit; 60 s -> --reprice; 60 s -> market); after the whole-share sell FILLED: exit_frac.py 54 20261222 NVDL 0.787012 (one market order). NOT confirmed -> place nothing; the opening fill is the exit (ovn-dm); add 2026-12-22 to cancel_unconfirmed_dates (it then holds 2 -> set ops.deadman.cancel_suspended = {date, reason}, tell the human; from the next exit morning no cancel is sent and the Sat 12/26 lab must decide L27) and to filled_session_up_dates (2 of 3). After any dead-man fill: compare the average fill with the official opening print (day bar); more than 0.5% under -> open_fill_miss_dates. Then record the exit (trades.csv N54, equity.csv, nights_held 54, night_returns), report to the owner. 15:30 status gate; 15:48 wake: night 55 (trend 15:50, entry 15:52, dead-man 16:01:00+). Wed 12/23 the same. Thu 12/24 half day: entry 12:52 (wake 12:44/12:48; trend 12:50), dead-man 13:01:00+; Fri 12/25 market closed; that position exits Mon 12/28. Weekly report WEEK-T3X-16 after Thursday's close or at the Sat 12/26 lab. Weekly usage reset Fri 12/25 05:00 ET. Sat 12/26 lab: s3(f) for 12/28; week-16 measurements; L27 if a suspension started; how trend.py's close series treats QQQ distributions (ex-date 12/21). Quarterly review 2027-01-11 (L25, L1, L9, L24; next NVDA earnings date).",
+    "plan": "STOPPED BY THE OWNER (2026-12-21 16:06 ET, 'Let's stop this forever'). No entries ever again. No 09:26 cancel on Tue 12/22: the queued market sell 6b29939b-b6e2-4d2b-8554-0320355241e3 sells night 54 (1.787012 NVDL) at the open and that fill is the exit. Tue 12/22 09:35 ET one-shot: read the order and positions; filled -> record the exit (trades.csv N54, equity.csv, nights_held 54), mode DONE, STATUS, commit, push, tell the owner the final cash; not filled with shares held and no open order -> one market sell in regular hours, read back, then record. After that nothing: no lab, no weekly report, no wakes.",
     "eod": {
       "t": "16:02 ET",
       "E_mark": 82.82,
@@ -2744,5 +2744,29 @@
       "note": "Jan-15-2027 reaches 70 DTE on 11/6; from 11/9 the R4 shadow uses Feb-19-2027 (shadow_rec.sh currently hard-codes 2027-01-15 -> pass expiry as arg before 11/9)"
     },
     "shadow_suspended": "from 2026-11-16 the daily sleeve shadow is skipped while the budget above the 80 floor is under 2.00 (nothing can fit and each reading costs about 8k tokens of context); it resumes automatically above that. Logged in LAB.md L10."
+  },
+  "human_stop": {
+    "t": "2026-12-21 16:06 ET",
+    "words": "Let's stop this forever",
+    "effect": "campaign ended by the owner; no new entries; night 54 is sold at Tue 12/22's open by the queued market sell (not cancelled); then mode DONE",
+    "supersedes": [
+      "Don't ever retire the campaign or schedule",
+      "This session should always be running",
+      "when it's trading hours be up and scanning in a loop"
+    ],
+    "scheduled_tasks_disabled": {
+      "t": "16:06:47-16:06:50 ET",
+      "ids": [
+        "trig_011o6NDxLbFSM3JpeiK9o1tR t2x-wake-b",
+        "trig_01Hup5mVHqFdFU91GziiV4Sz t2x-wake-a",
+        "trig_0179RCFwe8dJe1xYhbf4fNhb t2x-analyst",
+        "trig_018vHkWxg6SKfs4pwwYJsvUa t3x-exit-0926",
+        "trig_01J2xYyWSAw5s2GZNLzoxP5g t3x-entry-1548",
+        "trig_01U43ziBKEHVYj6B6WdhBoj1 t3x-halfday-entry-1224",
+        "trig_01EtHM9eT6cKNqRB9W5qiUEt t3x-lab-weekly"
+      ],
+      "note": "disabled, not deleted"
+    },
+    "final_check": "one one-shot wake Tue 12/22 09:35 ET to confirm the sale and write the final record; nothing after it"
   }
 }

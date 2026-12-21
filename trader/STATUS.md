@@ -1,6 +1,6 @@
 # T3X STATUS: Overnight Engine (started 2026-09-09)
 
-**Mode:** holding night 54 (as of Mon 12/21 16:02 ET). 1.787012 NVDL bought at 15:52 ET for $20.64 (average $11.5484), a quarter of the account. Account value $82.82 (cash $61.93). A market sell order for the whole position is queued for Tuesday's open as the safety order.
+**Mode:** STOPPED BY THE OWNER (Mon 12/21 16:06 ET: "Let's stop this forever"). No new trades will be placed. The last position (night 54: 1.787012 NVDL, bought 15:52 ET for $20.64) is sold at Tuesday 12/22's open by the market sell order already queued. Account value $82.82 (cash $61.93). All seven scheduled tasks of the campaign are disabled.
 
 **Weekly on/off check (RULES_v3 s3(f)):** ON for the week of 12/21. The average NVDL overnight move over the last 120 nights is +0.149% (it was -0.025% a week ago, which kept the account in cash 12/14-12/18). Without the single +64.7% night of 11/20 the average would be -0.39%.
 
@@ -10,7 +10,7 @@
 
 **Rules in force:** RULES_v3 (engine v1.8). One symbol (NVDL), bought 15:52 ET, sold 09:31:05 ET next session. Size 0.98 of the account when QQQ is above its 200-day line, 0.25 when below (now below: QQQ 676.33 at 15:50 on 12/21 against a line at 687.58). Weekly on/off check s3(f): ON for the week of 12/21. PAUSE level $68.56; KILL at $50. Usage guard (s15): enter only when the platform status is "allowed"; after every entry a market sell order is queued for the next open and cancelled at 09:26 if the session is alive.
 
-**Next:** Tue 12/22: at 09:26 the cancel of the safety order is tried once more; if it is confirmed by 09:29:30 the position is sold at 09:31:05 as usual. If it does not confirm, the order sells at the open and from then on the cancel is suspended (the safety order stays) until the Saturday 12/26 lab decides. Tue 15:52: night 55 if the platform status is "allowed". Thu 12/24 half day (entry 12:52); Fri 12/25 market holiday.
+**Next:** one final check on Tue 12/22 at 09:35 ET confirms the sale and writes the final record. Nothing after that.
 
 **Lab 12/19:** (1) The weekly check is positive again, so trading resumes Monday. (2) I tested moving the cancel of the safety order to 07:45, while the broker still holds it. An independent review rejected it: it would leave the position with no safety order from 07:47 to 09:32, and the one broker outage on record began in that window. (3) One rule changed: if the 09:26 cancel fails a second time, the cancel is suspended and the safety order simply sells at the open, instead of the safety order being abolished. While that lasts, the sale happens at the open rather than at 09:31; the first lab afterwards decides whether to keep it. (4) The core-choice review is set for 1/11 with its test written down.
 
